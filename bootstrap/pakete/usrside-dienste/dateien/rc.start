@@ -3,6 +3,7 @@
 PATH=/usr/bin
 m() { mountpoint -q "$2" || mount -t "$1" -o "$3" "$1" "$2"; }
 m proc /proc nosuid,noexec,nodev
+read _zt0 _ </proc/uptime
 m sysfs /sys nosuid,noexec,nodev
 m devtmpfs /dev mode=0755,nosuid
 mkdir -p /dev/pts /dev/shm
@@ -15,15 +16,22 @@ m devpts /dev/pts gid=5,mode=620,nosuid,noexec
 m tmpfs /dev/shm mode=1777,nosuid,nodev
 m tmpfs /run mode=0755,nosuid,nodev
 mkdir -p /run/lock
+# Zeitmarken für usrside-analyze: je Zeile „Schritt Sekunden-seit-Kernelstart“ am Ende des Schritts
+_ZEITEN=/run/usrside-start.zeiten
+echo "beginn $_zt0" >$_ZEITEN
+_z() { read _zt _ </proc/uptime; echo "$1 $_zt" >>$_ZEITEN; }
+_z mounts
 # quiet auf der Kernel-Befehlszeile: Startmeldungen nach /run/rc.start.log statt auf die Konsole (stiller Boot)
 case " $(cat /proc/cmdline) " in *" quiet "*) exec >/run/rc.start.log 2>&1 ;; esac
 mount -o remount,rw /
 [ -f /etc/fstab ] && mount -a 2>/dev/null
 [ -s /etc/hostname ] && hostname -F /etc/hostname
 ip link set lo up
+_z grundsystem
 for f in /etc/modules-load.d/*.conf; do
 	[ -r "$f" ] && grep -v '^#' "$f" | while read -r mod; do [ -n "$mod" ] && modprobe "$mod"; done
 done
+_z module
 # Geräte mit mdev – außer usrside-udev ist da: dann macht systemd-udevd (start.d/10-udev.sh) Hotplug und
 # Coldplug, mdev -s und das Modul-Laden hier wären doppelte Arbeit beim Start
 if [ ! -x /usr/lib/systemd/systemd-udevd ]; then
@@ -34,6 +42,9 @@ if [ ! -x /usr/lib/systemd/systemd-udevd ]; then
 	# nicht (Befund e1e M7); neue Geräte lädt mdev über die $MODALIAS-Regel in /etc/mdev.conf
 	find /sys/devices -name modalias -type f -exec cat {} + 2>/dev/null | sort -u | xargs -r modprobe -q -a -b 2>/dev/null
 fi
+_z geraete
 ssh-keygen -A >/dev/null 2>&1
-for f in /etc/usrside/start.d/*.sh; do [ -r "$f" ] && . "$f"; done
+_z ssh-keygen
+for f in /etc/usrside/start.d/*.sh; do [ -r "$f" ] && { _zn=${f##*/}; . "$f"; _z "$_zn"; }; done
+_z ende
 exit 0
