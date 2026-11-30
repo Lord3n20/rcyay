@@ -24,12 +24,16 @@ ip link set lo up
 for f in /etc/modules-load.d/*.conf; do
 	[ -r "$f" ] && grep -v '^#' "$f" | while read -r mod; do [ -n "$mod" ] && modprobe "$mod"; done
 done
-# Hotplug für Geräte, die nach dem Start kommen
-[ -e /proc/sys/kernel/hotplug ] && echo /usr/bin/mdev >/proc/sys/kernel/hotplug
-mdev -s 2>/dev/null
-# Coldplug: Treiber für die schon vorhandenen Geräte (WLAN, GPU, Ton …) per modalias laden – mdev -s tut das
-# nicht (Befund e1e M7); neue Geräte lädt mdev über die $MODALIAS-Regel in /etc/mdev.conf
-find /sys/devices -name modalias -type f -exec cat {} + 2>/dev/null | sort -u | xargs -r modprobe -q -a -b 2>/dev/null
+# Geräte mit mdev – außer usrside-udev ist da: dann macht systemd-udevd (start.d/10-udev.sh) Hotplug und
+# Coldplug, mdev -s und das Modul-Laden hier wären doppelte Arbeit beim Start
+if [ ! -x /usr/lib/systemd/systemd-udevd ]; then
+	# Hotplug für Geräte, die nach dem Start kommen
+	[ -e /proc/sys/kernel/hotplug ] && echo /usr/bin/mdev >/proc/sys/kernel/hotplug
+	mdev -s 2>/dev/null
+	# Coldplug: Treiber für die schon vorhandenen Geräte (WLAN, GPU, Ton …) per modalias laden – mdev -s tut das
+	# nicht (Befund e1e M7); neue Geräte lädt mdev über die $MODALIAS-Regel in /etc/mdev.conf
+	find /sys/devices -name modalias -type f -exec cat {} + 2>/dev/null | sort -u | xargs -r modprobe -q -a -b 2>/dev/null
+fi
 ssh-keygen -A >/dev/null 2>&1
 for f in /etc/usrside/start.d/*.sh; do [ -r "$f" ] && . "$f"; done
 exit 0
