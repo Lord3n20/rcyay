@@ -15,6 +15,8 @@ m devpts /dev/pts gid=5,mode=620,nosuid,noexec
 m tmpfs /dev/shm mode=1777,nosuid,nodev
 m tmpfs /run mode=0755,nosuid,nodev
 mkdir -p /run/lock
+# quiet auf der Kernel-Befehlszeile: Startmeldungen nach /run/rc.start.log statt auf die Konsole (stiller Boot)
+case " $(cat /proc/cmdline) " in *" quiet "*) exec >/run/rc.start.log 2>&1 ;; esac
 mount -o remount,rw /
 [ -f /etc/fstab ] && mount -a 2>/dev/null
 [ -s /etc/hostname ] && hostname -F /etc/hostname

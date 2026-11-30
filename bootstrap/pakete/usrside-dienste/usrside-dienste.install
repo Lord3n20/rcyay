@@ -2,7 +2,8 @@
 _s6() {
 	command -v s6-linux-init-maker >/dev/null || return 0
 	rm -rf /etc/s6-linux-init/current /etc/s6-linux-init/current.neu
-	s6-linux-init-maker -1 -f /etc/s6-linux-init/skel -c /etc/s6-linux-init/current \
+	# ohne -1: Meldungen nur in /run/uncaught-logs, nicht zusätzlich auf der Konsole (stiller Boot)
+	s6-linux-init-maker -f /etc/s6-linux-init/skel -c /etc/s6-linux-init/current \
 		/etc/s6-linux-init/current.neu || return 1
 	mv /etc/s6-linux-init/current.neu /etc/s6-linux-init/current
 	for d in /etc/sv/*/; do
