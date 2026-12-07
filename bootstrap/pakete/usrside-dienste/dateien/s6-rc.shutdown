@@ -10,4 +10,5 @@ for d in /etc/sv/*/; do
 	n=${d%/}; n=${n##*/}
 	[ -d "/run/service/$n" ] && s6-svwait -D -t 5000 "/run/service/$n" 2>/dev/null
 done
+/usr/lib/usrside/browser-zu   # vor dem SIGTERM an alle durch s6-linux-init
 /usr/lib/usrside/rc.stop

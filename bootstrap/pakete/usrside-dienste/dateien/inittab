@@ -6,6 +6,7 @@
 ttyS0::respawn:/etc/sv/getty-ttyS0/run
 tty1::respawn:/usr/bin/getty 38400 tty1
 ::ctrlaltdel:/usr/bin/busybox reboot
+::shutdown:/usr/lib/usrside/browser-zu
 ::shutdown:/usr/bin/killall5 -15
 ::shutdown:/usr/bin/sleep 1
 ::shutdown:/usr/lib/usrside/rc.stop

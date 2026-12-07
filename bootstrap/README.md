@@ -155,6 +155,7 @@ Alle drei liegen im selben Abbild, gewählt wird mit `init=`:
 
 Gemeinsam: `/usr/lib/usrside/rc.start` (Dateisysteme, Hostname, lo, mdev, `ssh-keygen -A`) und `rc.stop`;
 Dienste sshd, dhcpcd, getty auf ttyS0. `poweroff`/`reboot`/`halt` (`/usr/bin/poweroff`) richten sich nach PID 1.
+Herunterfahren: `/usr/lib/usrside/browser-zu` beendet vor dem SIGTERM an alle die Chromium-Hauptprozesse einzeln (sonst „Seiten wiederherstellen?“ nach jedem Start).
 Stiller Boot: mit `quiet` schreibt `rc.start` nach `/run/rc.start.log`; s6 ohne `-1` (Meldungen in `/run/uncaught-logs`).
 **systemd gibt es für musl nicht** (PLAN 1.2: systemd setzt glibc voraus; die glibc-Variante M4 hat es).
 Die Dienstdateien sind bewusst statisch; sobald `rcyay-dienste` (M2) sie aus systemd-Units erzeugt, kann
