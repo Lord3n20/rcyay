@@ -1,0 +1,28 @@
+#!/bin/sh
+# Beim Herunterfahren vor dem allgemeinen SIGTERM (killall5 -15 / s6) laufen lassen:
+# Hauptprozesse von Chromium-Browsern einzeln beenden und kurz warten. Bekommen alle
+# Browserprozesse gleichzeitig SIGTERM, sterben die Tab-Prozesse zuerst, die Sitzung gilt
+# als abgestürzt und der Browser fragt beim nächsten Start nach „Wiederherstellen“.
+#   browser-zu -n   nur die gefundenen Hauptprozesse anzeigen
+namen='chromium chrome brave'
+ist_browser() { for n in $namen; do [ "$1" = "$n" ] && return 0; done; return 1; }
+haupt() {
+	for d in /proc/[0-9]*; do
+		read -r c 2>/dev/null <"$d/comm" || continue
+		ist_browser "$c" || continue
+		read -r _ _ _ v _ 2>/dev/null <"$d/stat" || continue
+		read -r vc 2>/dev/null <"/proc/$v/comm" || vc=
+		ist_browser "$vc" || echo "${d#/proc/}"
+	done
+}
+p=$(haupt)
+[ "$1" = -n ] && { [ -z "$p" ] || echo $p; exit 0; }
+[ -n "$p" ] || exit 0
+kill -TERM $p 2>/dev/null
+i=0
+while [ $i -lt 50 ]; do
+	for x in $p; do [ -d "/proc/$x" ] && break; x=; done
+	[ -n "$x" ] || exit 0
+	sleep 0.1; i=$((i + 1))
+done
+exit 0

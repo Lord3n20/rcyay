@@ -3,7 +3,7 @@
 # init=/etc/s6-linux-init/current/bin/init. poweroff/reboot/halt richten sich nach PID 1.
 pkgname=usrside-dienste
 pkgver=2026.11.26
-pkgrel=9
+pkgrel=10
 pkgdesc='UsrsideOS init scripts and services for BusyBox init, runit and s6'
 arch=(any)
 url='https://github.com/Lord3n20/usrsideos'
@@ -18,6 +18,7 @@ package() {
 	cd "$startdir/dateien"
 	install -Dm755 rc.start "$pkgdir/usr/lib/usrside/rc.start"
 	install -Dm755 rc.stop "$pkgdir/usr/lib/usrside/rc.stop"
+	install -Dm755 browser-zu "$pkgdir/usr/lib/usrside/browser-zu"
 	install -dm755 "$pkgdir/etc/usrside/start.d" "$pkgdir/etc/modules-load.d"
 	install -Dm755 ausschalten "$pkgdir/usr/bin/poweroff"
 	ln -s poweroff "$pkgdir/usr/bin/reboot"
