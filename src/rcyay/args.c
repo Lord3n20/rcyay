@@ -25,7 +25,8 @@ static const char *long_arg[] = {
 static const char *long_global[] = {
 	"dbpath", "root", "sysroot", "config", "cachedir", "hookdir", "logfile",
 	"gpgdir", "color", "arch", "debug", "noprogressbar",
-	"disable-download-timeout", "disable-sandbox", NULL
+	"disable-download-timeout", "disable-sandbox",
+	"disable-sandbox-filesystem", "disable-sandbox-syscalls", NULL
 };
 
 /* Optionen für Transaktionen (-S/-U/-R/-D) */

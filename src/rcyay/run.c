@@ -511,12 +511,26 @@ static int rm_cb(const char *path, const struct stat *st, int flag, struct FTW *
 	return unlink(path) != 0 ? -1 : 0;
 }
 
+static int rw_cb(const char *path, const struct stat *st, int flag, struct FTW *ftw)
+{
+	(void)ftw;
+	if(flag == FTW_D) {
+		chmod(path, (st->st_mode & 07777) | S_IRWXU);
+	}
+	return 0;
+}
+
 int rc_rm_rf(const char *path)
 {
 	struct stat st;
 	if(lstat(path, &st) != 0) {
 		return errno == ENOENT ? 0 : -1;
 	}
+	if(nftw(path, rm_cb, 32, FTW_DEPTH | FTW_PHYS) == 0) {
+		return 0;
+	}
+	/* schreibgeschützte Ordner (Go-Modulcache) freigeben und erneut */
+	nftw(path, rw_cb, 32, FTW_PHYS);
 	return nftw(path, rm_cb, 32, FTW_DEPTH | FTW_PHYS);
 }
 

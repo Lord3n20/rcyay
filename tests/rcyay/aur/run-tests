@@ -87,7 +87,7 @@ RU() { runuser -u "$NUTZER" -- env HOME="$(getent passwd "$NUTZER" | cut -d: -f6
 
 # ---------- Grundlagen ----------
 R -V;                 check "-V zeigt rcyay-Version" has "^rcyay v"
-R -Q pacman;          check "-Q wird an pacman durchgereicht" has "^pacman "
+R -Q bash;            check "-Q wird an pacman durchgereicht" has "^bash "
 R -Ss rc-hello;       check "-Ss findet AUR-Paket" has "^aur/rc-hello 1.0-1"
 R -Ss repodep;        check "-Ss findet Repo-Paket" has "^rcyaytest/rc-repodep"
 R -Ss --aur Kette;    check "-Ss --aur nur AUR (4 Treffer)" [ "$(grep -c '^aur/' "$W/out")" = 4 ]
@@ -356,6 +356,27 @@ check "Nutzer: makepkg lief als $NUTZER" grep -q " $NUTZER\$" /usr/share/rcyay-t
 check "Nutzer: Bauabh. entfernt" notinst rc-maketool
 check "Nutzer: Bauordner im Home" test -d "$(getent passwd "$NUTZER" | cut -d: -f6)/.cache/rcyay/rc-chain-a"
 RU -Ss rc-hello; check "Nutzer: -Ss" has "^aur/rc-hello"
+
+# ---------- Bauordner aufräumen (-Sc/-Scc) ----------
+B="$W/bau-root"
+aufraeumen
+R -S --noconfirm rc-hello rc-up; r=$?
+check "Bau für Aufräumtest" [ $r = 0 ]
+check "nach dem Bau kein src/ und pkg/" bash -c "[ ! -e '$B/rc-hello/src' ] && [ ! -e '$B/rc-hello/pkg' ]"
+check "PKGBUILD und gebautes Paket bleiben" bash -c "[ -f '$B/rc-hello/PKGBUILD' ] && ls '$B'/rc-hello/rc-hello-*.pkg.tar.* >/dev/null"
+pacman -R --noconfirm rc-up >/dev/null 2>&1
+echo x > "$B/rc-hello/alte-quelle"; mkdir -p "$B/rc-hello/src/ro/a" "$B/fremd"; chmod 555 "$B/rc-hello/src/ro"
+R -Sc --aur --noconfirm; r=$?
+check "-Sc --aur (Exit 0)" [ $r = 0 ]
+check "-Sc entfernt Ordner nicht installierter Pakete" [ ! -e "$B/rc-up" ]
+check "-Sc räumt Ordner installierter Pakete aus" bash -c "[ -f '$B/rc-hello/PKGBUILD' ] && [ ! -e '$B/rc-hello/alte-quelle' ] && [ ! -e '$B/rc-hello/src' ]"
+check "-Sc lässt fremde Ordner stehen" [ -d "$B/fremd" ]
+R -Scc --aur --noconfirm
+check "-Scc --noconfirm: Vorgabe nein" [ -d "$B/rc-hello" ]
+yes y | R -Scc --aur; r=$?
+check "-Scc entfernt alle Bauordner" bash -c "[ $r = 0 ] && [ ! -e '$B/rc-hello' ]"
+RU -S --noconfirm rc-hello >/dev/null; RU -Sc --noconfirm; r=$?
+check "Nutzer: -Sc (AUR + Paketcache über sudo)" [ $r = 0 ]
 
 # ---------- Server-Protokoll ----------
 check "Snapshots nur einmal je Lauf geholt" bash -c "! grep -q 'snapshot/rc-split.tar.gz' '$W/server.log' || [ \$(grep -c 'snapshot/rc-split.tar.gz' '$W/server.log') -le 2 ]"

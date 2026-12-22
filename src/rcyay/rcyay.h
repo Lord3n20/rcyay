@@ -119,6 +119,9 @@ int rc_build_user(uid_t *uid, gid_t *gid, char **home);
 int rc_mkdir_p(const char *dir, mode_t mode);
 int rc_chown_r(const char *path, uid_t uid, gid_t gid);
 int rc_rm_rf(const char *path);
+
+/* build.c */
+int rc_aur_clean(int all);
 int rc_have_program(const char *name);
 int rc_confirm(int def_yes, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 void rc_msg(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
