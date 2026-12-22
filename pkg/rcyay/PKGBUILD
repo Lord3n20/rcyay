@@ -1,21 +1,30 @@
 # UsrsideOS: rcyay aus diesem Baum (pacman-Fork mit AUR, VirtualProvides, rcyay-dienste).
-# Nur das Programm rcyay (libalpm statisch gelinkt) – pacman, makepkg und libalpm.so
-# kommen auf glibc weiter aus Arch (Paket pacman), daher keine Dateikonflikte.
+# Ersetzt das Paket pacman vollständig: pacman, makepkg, repo-add, pacman-key und libalpm.so
+# kommen aus diesem Baum; Updates von Arch für pacman gibt es damit nicht mehr. Nach
+# soname-Sprüngen (openssl, libarchive, curl, gpgme) neu bauen. Die Konfigurationen
+# (*.conf hier) stammen aus Archs Paket pacman.
 # /etc/rcyay.conf und die alpm-Hooks liefert usrside-init.
 #   cd pkg/rcyay && makepkg            (Quelle: ../.. bzw. RCYAY_SRC=PFAD)
 pkgname=rcyay
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='pacman with AUR support (like yay), VirtualProvides and init-neutral services'
 arch=(x86_64 x86_64_musl)
 url='https://github.com/Lord3n20/usrsideos'
 license=(GPL-2.0-or-later)
-depends=(pacman curl libarchive gpgme openssl)
+depends=(bash coreutils curl gawk gettext gnupg gpgme grep libarchive libseccomp
+         openssl pacman-mirrorlist systemd libmakepkg-dropins)
 depends_x86_64=(glibc)
 depends_x86_64_musl=(musl)
-makedepends=(meson ninja)
+makedepends=(meson ninja asciidoc)
+provides=("pacman=7.1.0" libalpm.so)
+conflicts=(pacman)
+backup=(etc/pacman.conf etc/makepkg.conf etc/makepkg.conf.d/fortran.conf etc/makepkg.conf.d/rust.conf)
+source=(pacman.conf makepkg.conf fortran.conf rust.conf alpm.conf)
+sha256sums=(SKIP SKIP SKIP SKIP SKIP)
 optdepends=('git: diffs between AUR snapshots'
             'sudo: running as a normal user'
+            'base-devel: required to use makepkg'
             'usrside-init: /etc/rcyay.conf and service hooks')
 options=(!lto)
 
@@ -52,7 +61,8 @@ pkgver() {
 
 build() {
 	meson setup --prefix=/usr --sysconfdir=/etc --localstatedir=/var --buildtype=plain \
-		-Ddoc=disabled "$srcdir/build" "$(_src)"
+		--libexecdir=/usr/lib -Ddoc=enabled -Ddoxygen=disabled \
+		-Dscriptlet-shell=/usr/bin/bash -Dldconfig=/usr/bin/ldconfig -Dpkg-ext=.pkg.tar.zst "$srcdir/build" "$(_src)"
 	meson compile -C "$srcdir/build"
 }
 
@@ -61,17 +71,19 @@ check() {
 }
 
 package() {
-	local i="$srcdir/inst"
-	rm -rf "$i"
-	meson install -C "$srcdir/build" --destdir "$i" --quiet
-	# nur rcyay-eigene Dateien; pacman/makepkg/libalpm bleiben beim Paket pacman
-	install -Dm755 "$i/usr/bin/rcyay" "$pkgdir/usr/bin/rcyay"
-	for mo in "$i"/usr/share/locale/*/LC_MESSAGES/rcyay.mo; do
-		[ -f "$mo" ] || continue
-		install -Dm644 "$mo" "$pkgdir/${mo#"$i"/}"
+	meson install -C "$srcdir/build" --destdir "$pkgdir" --quiet
+	install -m644 "$srcdir"/{pacman,makepkg}.conf "$pkgdir/etc/"
+	install -Dm644 -t "$pkgdir/etc/makepkg.conf.d" "$srcdir"/{fortran,rust}.conf
+	# /etc/rcyay.conf liefert usrside-init; hier nur das Beispiel
+	install -Dm644 "$pkgdir/etc/rcyay.conf" "$pkgdir/usr/share/rcyay/rcyay.conf.example"
+	rm "$pkgdir/etc/rcyay.conf"
+	install -dm755 "$pkgdir/var/lib/pacman" "$pkgdir/var/cache/pacman/pkg"
+	install -Dm644 "$srcdir/alpm.conf" "$pkgdir/usr/lib/sysusers.d/alpm.conf"
+	# Schlüsselbund-Sockets wie in Archs Paket
+	local u wants="$pkgdir/usr/lib/systemd/system/sockets.target.wants"
+	mkdir -p "$wants"
+	for u in dirmngr gpg-agent gpg-agent-{browser,extra,ssh} keyboxd; do
+		ln -s "../$u@.socket" "$wants/$u@etc-pacman.d-gnupg.socket"
 	done
-	mkdir -p "$pkgdir/usr/share/rcyay"
-	cp -r --no-preserve=ownership "$i/usr/share/rcyay/overlay" "$pkgdir/usr/share/rcyay/"
-	install -Dm644 "$i/etc/rcyay.conf" "$pkgdir/usr/share/rcyay/rcyay.conf.example"
 	install -Dm644 "$(_src)/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
 }

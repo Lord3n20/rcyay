@@ -528,6 +528,121 @@ static int build_job(job_t *j, alpm_list_t **files)
 	return 0;
 }
 
+/* ---------- Aufräumen des Bauordners ---------- */
+
+/* lokaler Klon einer VCS-Quelle (git: nackt, hg/svn/bzr: Verwaltungsordner) */
+static int is_vcs_clone(const char *path)
+{
+	static const char *const marks[] = { "objects", ".hg", ".svn", ".bzr", NULL };
+	struct stat st;
+	int r = 0;
+	for(int i = 0; marks[i] && !r; i++) {
+		char *p = path2(path, marks[i], NULL);
+		r = p && stat(p, &st) == 0 && S_ISDIR(st.st_mode);
+		free(p);
+	}
+	return r;
+}
+
+/* Alles aus dem Bauordner dir löschen, was nicht zum Snapshot snap gehört
+ * (src/, pkg/, geladene Quellen, alte Pakete). Ohne Snapshot nur src/ und pkg/.
+ * Dateien in keep bleiben, mit keep_vcs auch die VCS-Klone. */
+static void clean_base(const char *dir, const char *snap, alpm_list_t *keep, int keep_vcs)
+{
+	struct stat st;
+	int have_snap = stat(snap, &st) == 0;
+	DIR *d = opendir(dir);
+	struct dirent *e;
+	if(!d) {
+		return;
+	}
+	while((e = readdir(d))) {
+		char *p, *s;
+		int del;
+		if(strcmp(e->d_name, ".") == 0 || strcmp(e->d_name, "..") == 0) {
+			continue;
+		}
+		p = path2(dir, e->d_name, NULL);
+		s = path2(snap, e->d_name, NULL);
+		if(p && s) {
+			if(have_snap) {
+				del = lstat(s, &st) != 0;
+			} else {
+				del = strcmp(e->d_name, "src") == 0 || strcmp(e->d_name, "pkg") == 0;
+			}
+			if(del && !alpm_list_find_str(keep, p) && !(keep_vcs && is_vcs_clone(p)) &&
+					rc_rm_rf(p) != 0) {
+				rc_warn("%s: %s\n", p, strerror(errno));
+			}
+		}
+		free(p);
+		free(s);
+	}
+	closedir(d);
+}
+
+/* -Sc: Ordner nicht installierter Pakete löschen, die übrigen ausräumen.
+ * -Scc (all): alle Bauordner löschen. */
+int rc_aur_clean(int all)
+{
+	alpm_list_t *bases = NULL;
+	char *neu, *snaps;
+	struct dirent *e;
+	DIR *d = opendir(R.builddir);
+	int ret = 0;
+
+	if(!d) {
+		if(errno == ENOENT) {
+			return 0;
+		}
+		rc_err("%s: %s\n", R.builddir, strerror(errno));
+		return 1;
+	}
+	printf(_("Build directory: %s\n"), R.builddir);
+	if(!rc_confirm(!all, "%s", all ? _("Remove ALL AUR build directories?") :
+				_("Remove AUR build files that are not needed?"))) {
+		closedir(d);
+		return 0;
+	}
+	for(alpm_list_t *i = alpm_db_get_pkgcache(alpm_get_localdb(R.handle)); i; i = i->next) {
+		const char *base = alpm_pkg_get_base(i->data);
+		bases = alpm_list_add(bases, (char *)(base ? base : alpm_pkg_get_name(i->data)));
+	}
+	neu = path2(R.builddir, ".neu", NULL);
+	snaps = path2(R.builddir, ".snap", NULL);
+	if(!neu || !snaps || rc_rm_rf(neu) != 0) {
+		ret = 1;
+	}
+	while((e = readdir(d))) {
+		char *dir, *snap, *pkgbuild;
+		struct stat st;
+		if(e->d_name[0] == '.') {
+			continue;
+		}
+		dir = path2(R.builddir, e->d_name, NULL);
+		snap = path2(R.builddir, ".snap/", e->d_name);
+		pkgbuild = dir ? path2(dir, "PKGBUILD", NULL) : NULL;
+		/* nur echte Bauordner anfassen (BuildDir kann frei gesetzt sein) */
+		if(snap && pkgbuild && lstat(dir, &st) == 0 && S_ISDIR(st.st_mode) &&
+				access(pkgbuild, F_OK) == 0) {
+			if(!all && alpm_list_find_str(bases, e->d_name)) {
+				clean_base(dir, snap, NULL, 0);
+			} else if(rc_rm_rf(dir) != 0 || rc_rm_rf(snap) != 0) {
+				rc_warn("%s: %s\n", dir, strerror(errno));
+				ret = 1;
+			}
+		}
+		free(dir);
+		free(snap);
+		free(pkgbuild);
+	}
+	closedir(d);
+	alpm_list_free(bases);
+	free(neu);
+	free(snaps);
+	return ret;
+}
+
 /* ---------- Ablauf ---------- */
 
 static alpm_list_t *args_with(alpm_list_t *pre, alpm_list_t *more)
@@ -907,6 +1022,7 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 		alpm_list_t *files = NULL, *pre, *asdeps = NULL;
 		int r = build_job(j, &files);
 		if(r == 1) {
+			clean_base(j->dir, j->neu, NULL, 1);
 			continue;
 		}
 		if(r != 0) {
@@ -919,8 +1035,8 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 		rc_msg(_("Installing %s...\n"), b->pkgbase);
 		r = pacman_do(pre, 1, files);
 		FREELIST(pre);
-		FREELIST(files);
 		if(r != 0) {
+			FREELIST(files);
 			rc_err(_("failed to install %s\n"), b->pkgbase);
 			ret = 1;
 			break;
@@ -952,6 +1068,9 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 		if(rename(j->neu, j->snap) != 0) {
 			rc_warn("%s: %s\n", j->snap, strerror(errno));
 		}
+		/* src/, pkg/ und Quellen nicht liegen lassen; VCS-Klone für --devel behalten */
+		clean_base(j->dir, j->snap, files, 1);
+		FREELIST(files);
 	}
 
 	/* Bau gescheitert: Abhängigkeiten, die nur für die nicht installierten
@@ -996,6 +1115,28 @@ done:
 
 /* ---------- -S ---------- */
 
+/* -Sc/-Scc: AUR-Bauordner als aufrufender Nutzer, Paketcache mit Root-Rechten */
+static int op_clean(void)
+{
+	int ret = 0;
+	if(!R.repo_only) {
+		ret = rc_aur_clean(R.cnt['c'] > 1);
+	}
+	if(!R.aur_only) {
+		alpm_list_t *a = NULL;
+		int r;
+		for(alpm_list_t *i = R.tokens; i; i = i->next) a = alpm_list_add(a, i->data);
+		fflush(stdout);
+		rc_alpm_release();
+		r = rc_pacman(a, 1);
+		alpm_list_free(a);
+		if(r != 0) {
+			ret = r;
+		}
+	}
+	return ret;
+}
+
 int rc_op_sync(void)
 {
 	alpm_list_t *repo = NULL, *aur = NULL, *ups = NULL, *devel = NULL;
@@ -1008,7 +1149,10 @@ int rc_op_sync(void)
 	if(R.cnt['i']) {
 		return rc_op_info();
 	}
-	if(R.cnt['c'] || R.cnt['g'] || R.cnt['l'] || R.cnt['p'] || R.cnt['w'] || R.repo_only) {
+	if(R.cnt['c']) {
+		return op_clean();
+	}
+	if(R.cnt['g'] || R.cnt['l'] || R.cnt['p'] || R.cnt['w'] || R.repo_only) {
 		return rc_pacman_inproc(R.tokens, R.targets);
 	}
 	if(!R.targets && !u) {
