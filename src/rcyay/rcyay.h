@@ -53,6 +53,7 @@ typedef struct {
 	int nocheck;
 	int force_musl;           /* --force-musl */
 	const char *svcmd;        /* rcyay-dienste: update, remove, list, apply, enable, disable, init */
+	const char *kernelcmd;    /* --kernel check|update|rebuild|status */
 	alpm_list_t *targets;     /* char* */
 	alpm_list_t *tokens;      /* char*: pacman-Optionen (ohne rcyay-eigene, ohne Ziele) */
 	alpm_list_t *global;      /* char*: Optionen für jeden pacman-Aufruf (--config …) */
@@ -71,6 +72,8 @@ typedef struct {
 	char *variant;
 	char *overlaydir;         /* Overlay (Standard /usr/share/rcyay/overlay): nur-glibc.txt, dienste/ */
 	int pgpfetch;               /* fehlende validpgpkeys importieren (PGPFetch, Standard ja) */
+	int kernelupdate;         /* usrkrnl nach -Syu aktualisieren (KernelUpdate, Standard ja) */
+	char *kernelgit;          /* Repo mit usrkrnl/setup (KernelGit) */
 	char *keyserver;          /* PGPKeyserver, NULL = gpg-Standard (wie yay) */
 	alpm_list_t *vprovides;   /* char*: VirtualProvides (NAME oder NAME=VERSION) */
 	const char *provcmd;      /* --provides list|apply */
@@ -154,6 +157,9 @@ int rc_dienste_main(void);
 /* vprov.c */
 /* Metapaket für VirtualProvides (von rcyay erzeugt, gehört in kein Repo/AUR) */
 #define RC_VPROV_PKG "usrside-provides"
+#define RC_KERNEL_TOOL "/usr/lib/rcyay/usrkrnl-update"
+#define RC_KERNEL_MARK "/usr/local/bin/usrkrnl-confirm" /* von usrkrnl/setup: hier läuft usrkrnl */
+int rc_kernel(const char *cmd);
 int rc_vprov_valid(const char *s);
 void rc_vprov_add(const char *file, int line, const char *value);
 int rc_vprov_satisfies(const char *dep);

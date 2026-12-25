@@ -144,6 +144,17 @@ static int parse_long(int argc, char *argv[], int i)
 		}
 		return used;
 	}
+	if(strcmp(name, "kernel") == 0) {
+		static const char *const cmds[] = { "check", "update", "rebuild", "status", NULL };
+		R.kernelcmd = val ? val : "status";
+		for(int k = 0; !val && i + 1 < argc && cmds[k]; k++) {
+			if(strcmp(argv[i + 1], cmds[k]) == 0) {
+				R.kernelcmd = cmds[k];
+				used = 2;
+			}
+		}
+		return used;
+	}
 	if(strcmp(name, "enable") == 0) { R.svcmd = "enable"; return 1; }
 	if(strcmp(name, "disable") == 0) { R.svcmd = "disable"; return 1; }
 	if(strcmp(name, "services") == 0 || strcmp(name, "dienste") == 0 || strcmp(name, "init") == 0) {

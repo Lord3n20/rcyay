@@ -102,6 +102,12 @@ static int conf_cb(const char *file, int line, const char *section,
 		if(parse_bool(value, &R.pgpfetch) != 0) {
 			rc_warn(_("%s:%d: %s: expected yes or no\n"), file, line, key);
 		}
+	} else if(!strcmp(key, "KernelGit")) {
+		set(&R.kernelgit, value);
+	} else if(!strcmp(key, "KernelUpdate")) {
+		if(parse_bool(value, &R.kernelupdate) != 0) {
+			rc_warn(_("%s:%d: %s: expected yes or no\n"), file, line, key);
+		}
 	} else if(!strcmp(key, "RemoveMake")) {
 		if(parse_bool(value, removemake) != 0) {
 			rc_warn(_("%s:%d: %s: expected yes or no\n"), file, line, key);
@@ -119,6 +125,7 @@ int rc_readconf(void)
 	int explicit = path != NULL;
 
 	R.pgpfetch = 1;
+	R.kernelupdate = 1;
 
 	if(!path) {
 		path = RCYAY_CONF;
@@ -145,6 +152,7 @@ int rc_readconf(void)
 	if(R.cli_builddir) set(&R.builddir, R.cli_builddir);
 	if(!R.aururl) R.aururl = strdup("https://aur.archlinux.org");
 	if(!R.repogiturl) R.repogiturl = strdup("https://gitlab.archlinux.org/archlinux/packaging/packages");
+	if(!R.kernelgit) R.kernelgit = strdup("https://github.com/Lord3n20/usrsideos.git");
 	if(!R.builduser) R.builduser = strdup("rcyay-bau");
 	if(!R.overlaydir) R.overlaydir = strdup("/usr/share/rcyay/overlay");
 	if(!R.sudo) R.sudo = strdup(rc_have_program("sudo") || !rc_have_program("doas") ? "sudo" : "doas");

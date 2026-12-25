@@ -1,0 +1,85 @@
+#!/bin/sh
+# usrkrnl-update CMD [GIT-URL] - keeps usrkrnl (the kernel of UsrsideOS) current; called by rcyay --kernel
+# and after rcyay -Syu (KernelUpdate, KernelGit in rcyay.conf).
+#   check    is there a newer usrkrnl? (exit status 0 yes, 1 no, 2 error)
+#   update   build and install it if there is one
+#   rebuild  build and install the current one again (new hardware, changed config)
+#   status   show installed, running and available version
+# The recipe is usrkrnl/setup in the usrsideos repository. It is run from an own clone, never from a working
+# copy, builds as a normal user and uses sudo/doas only to install. It keeps the working kernel as fallback
+# and starts the new one once; usrkrnl-confirm makes it the default after its first good start.
+set -eu
+R=${USRKRNL_ROOT:-}   # prefix for tests
+CMD=${1:-status}
+URL=${2:-https://github.com/Lord3n20/usrsideos.git}
+
+say() { echo "usrkrnl: $*"; }
+die() { echo "usrkrnl: $*" >&2; exit 2; }
+
+case $CMD in check | update | rebuild | status) ;; *) die "unknown command $CMD (check, update, rebuild, status)" ;; esac
+
+if [ "$(id -u)" = 0 ]; then
+	user=${SUDO_USER:-${DOAS_USER:-}}
+	case $user in '' | root) die "building needs a normal user: run rcyay --kernel $CMD without sudo" ;; esac
+	self=$(readlink -f "$0")
+	if command -v sudo >/dev/null; then exec sudo -H -u "$user" -- "$self" "$CMD" "$URL"; fi
+	exec doas -u "$user" -- env HOME="$(awk -F: -v u="$user" '$1 == u { print $6 }' /etc/passwd)" "$self" "$CMD" "$URL"
+fi
+
+CLONE=${USRKRNL_SRC:-$HOME/.local/src/usrkrnl}/usrsideos
+
+# newer A B: is version A newer than B? (numbers only, no sort -V in every busybox)
+newer() {
+	awk -v a="$1" -v b="$2" 'BEGIN {
+		n = split(a, x, "."); m = split(b, y, ".")
+		for(i = 1; i <= (n > m ? n : m); i++) if(x[i] + 0 != y[i] + 0) exit !(x[i] + 0 > y[i] + 0)
+		exit 1 }'
+}
+# version written by usrkrnl/setup, else the highest one in /lib/modules
+installed() {
+	if [ -s "$R/var/lib/usrkrnl/version" ]; then cat "$R/var/lib/usrkrnl/version"; return; fi
+	best=
+	for d in "$R"/lib/modules/*-usr; do
+		[ -d "$d" ] || continue
+		v=${d##*/}; v=${v%-usr}
+		if [ -z "$best" ] || newer "$v" "$best"; then best=$v; fi
+	done
+	echo "$best"
+}
+fetch() {
+	export GIT_TERMINAL_PROMPT=0
+	command -v git >/dev/null || die "git is missing"
+	if [ -d "$CLONE/.git" ]; then
+		git -C "$CLONE" fetch -q --depth 1 "$URL" main && git -C "$CLONE" reset -q --hard FETCH_HEAD
+	else
+		mkdir -p "${CLONE%/*}" && git clone -q --depth 1 --branch main "$URL" "$CLONE"
+	fi || die "cannot fetch $URL"
+}
+
+have=$(installed)
+if [ "$CMD" = status ]; then
+	say "installed: ${have:-none}, running: $(uname -r)"
+	[ ! -e "$R/var/lib/usrkrnl/confirm-pending" ] || say "a new kernel waits for its first good start"
+fi
+fetch
+avail=$(sed -n 's/^KVER=\([0-9][0-9.]*\).*/\1/p' "$CLONE/usrkrnl/setup" | head -n1)
+[ -n "$avail" ] || die "no version in $CLONE/usrkrnl/setup"
+
+is_new=0
+if [ -z "$have" ] || newer "$avail" "$have"; then is_new=1; fi
+case $CMD in
+status) say "available: $avail"; exit 0 ;;
+check | update)
+	if [ $is_new = 0 ]; then
+		say "$have is current"
+		[ "$CMD" = update ] || exit 1
+		exit 0
+	fi
+	say "new version $avail (installed: ${have:-none})"
+	[ "$CMD" = update ] || exit 0
+	;;
+esac
+# an older recipe would replace the working kernel without a fallback
+[ -f "$CLONE/usrkrnl/usrkrnl-confirm" ] || die "the recipe in $URL cannot keep a fallback yet, nothing done"
+say "building $avail, this takes a while"
+"$CLONE/usrkrnl/setup" || die "usrkrnl/setup failed, see above"

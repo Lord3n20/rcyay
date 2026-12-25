@@ -100,6 +100,15 @@ int main(int argc, char *argv[])
 		return 1;
 	}
 
+	/* usrkrnl: --kernel check|update|rebuild|status */
+	if(R.kernelcmd) {
+		if(rc_readconf() != 0) {
+			return 1;
+		}
+		ret = rc_kernel(R.kernelcmd);
+		return ret < 0 ? 1 : ret;
+	}
+
 	/* rcyay-dienste (Init-neutral): --services, --enable/--disable, --init */
 	if(R.svcmd) {
 		if(rc_readconf() != 0) {

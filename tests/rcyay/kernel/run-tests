@@ -1,0 +1,41 @@
+#!/bin/sh
+# Tests for kernel/usrkrnl-update with a local repository and a fake usrkrnl/setup (TAP). $1 = the script
+set -u
+T=$(mktemp -d) || exit 1
+trap 'rm -rf "$T"' EXIT
+S=$(readlink -f "$1")
+n=0
+unset SUDO_USER DOAS_USER
+export USRKRNL_ROOT="$T/root" USRKRNL_SRC="$T/src" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@localhost GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@localhost
+if [ "$(id -u)" = 0 ] || ! command -v git >/dev/null; then echo "1..0 # SKIP needs git and a normal user"; exit 0; fi
+
+ok() { n=$((n + 1)); if [ "$1" = "$2" ]; then echo "ok $n - $3"; else echo "not ok $n - $3 (got '$1', expected '$2')"; fi; }
+release() {   # KVER [setup exit status]
+	printf '#!/bin/sh\nKVER=%s\necho ran >>"%s/ran"\nexit %s\n' "$1" "$T" "${2:-0}" >"$T/up/usrkrnl/setup"
+	chmod +x "$T/up/usrkrnl/setup"
+	git -C "$T/up" add -A && git -C "$T/up" commit -qm "$1"
+}
+run() { "$S" "$1" "${2:-$T/up}" >"$T/out" 2>&1; echo $?; }
+ran() { if [ -f "$T/ran" ]; then wc -l <"$T/ran" | tr -d ' '; else echo 0; fi; }
+
+mkdir -p "$T/up/usrkrnl" "$T/root/lib/modules/7.3.5-usr" "$T/root/lib/modules/7.3.11-usr" "$T/root/lib/modules/7.4.1-arch1-1"
+git init -q -b main "$T/up"
+release 7.3.11
+ok "$(run check)" 1 "no version file: highest /lib/modules/*-usr counts"
+rm -r "$T/root/lib/modules/7.3.11-usr"
+ok "$(run check)" 0 "7.3.11 is newer than 7.3.5"
+ok "$(run update)/$(ran)" 2/0 "recipe without usrkrnl-confirm is refused"
+touch "$T/up/usrkrnl/usrkrnl-confirm"; release 7.3.11
+ok "$(run update)/$(ran)" 0/1 "update runs setup"
+mkdir -p "$T/root/var/lib/usrkrnl"; echo 7.3.11 >"$T/root/var/lib/usrkrnl/version"
+ok "$(run update)/$(ran)" 0/1 "current: nothing is built"
+ok "$(run rebuild)/$(ran)" 0/2 "rebuild builds the same version"
+release 7.3.9
+ok "$(run update)/$(ran)" 0/2 "older recipe: no downgrade"
+release 7.4 3
+ok "$(run update)/$(ran)" 2/3 "failed setup is reported"
+ok "$(run check "$T/none")" 2 "unreachable repository"
+ok "$(run status)/$(grep -c 'installed: 7.3.11\|available: 7.4' "$T/out")" 0/2 "status"
+ok "$(run bogus)" 2 "unknown command"
+echo "1..$n"
