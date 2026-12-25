@@ -472,6 +472,8 @@ install_data('etc/rcyay.conf', install_dir : SYSCONFDIR)
 # Patch-Overlay (nur-glibc.txt, Paketordner, dienste/) → /usr/share/rcyay/overlay (Overlay = in rcyay.conf)
 install_subdir('overlay', install_dir : get_option('datadir') / 'rcyay',
   exclude_files : ['README.md', 'dienste/README.md'])
+# rcyay --kernel und Kernelprüfung nach -Syu (Pfad: RC_KERNEL_TOOL in rcyay.h)
+install_data('kernel/usrkrnl-update', install_dir : '/usr/lib/rcyay', install_mode : 'rwxr-xr-x')
 
 configure_file(
   input : 'etc/pacman.conf.in',

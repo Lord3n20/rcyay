@@ -19,3 +19,7 @@ test_unit = executable(
   build_by_default : false)
 test('rcyay-unit', test_unit, args : [meson.current_source_dir() / 'dienste/units'],
   protocol : 'tap', suite : 'rcyay')
+
+# usrkrnl-update (rcyay --kernel) mit nachgebautem Repo
+test('rcyay-kernel', find_program('kernel/run-tests'), args : [files('../../kernel/usrkrnl-update')],
+  protocol : 'tap', suite : 'rcyay')

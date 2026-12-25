@@ -1137,6 +1137,24 @@ static int op_clean(void)
 	return ret;
 }
 
+int rc_kernel(const char *cmd)
+{
+	const char *argv[] = { RC_KERNEL_TOOL, cmd, R.kernelgit, NULL };
+	return rc_run(argv, NULL, (uid_t)-1, (gid_t)-1, NULL, NULL);
+}
+
+/* nach -Syu: neuer usrkrnl? Nur wo usrkrnl/setup ihn eingerichtet hat; Fehler machen -Syu nicht ungültig */
+static void kernel_after_upgrade(void)
+{
+	if(!R.kernelupdate || R.aur_only || (R.rootdir && strcmp(R.rootdir, "/") != 0) || R.sysroot ||
+			access(RC_KERNEL_MARK, X_OK) != 0 || access(RC_KERNEL_TOOL, X_OK) != 0) {
+		return;
+	}
+	if(rc_kernel("update") != 0) {
+		rc_warn(_("usrkrnl was not updated, the packages are (retry: rcyay --kernel update)\n"));
+	}
+}
+
 int rc_op_sync(void)
 {
 	alpm_list_t *repo = NULL, *aur = NULL, *ups = NULL, *devel = NULL;
@@ -1209,6 +1227,9 @@ int rc_op_sync(void)
 	}
 	if(aur || ups || devel) {
 		ret = rc_aur_install(aur, ups, devel);
+	}
+	if(u && y && ret == 0) {
+		kernel_after_upgrade();
 	}
 out:
 	alpm_list_free(repo);
