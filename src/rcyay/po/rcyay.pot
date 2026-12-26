@@ -1,20 +1,20 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR rcyay developers
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the rcyay package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: rcyay 0.1.0\n"
+"Project-Id-Version: rcyay\n"
 "Report-Msgid-Bugs-To: rcyay\n"
-"POT-Creation-Date: 2026-11-26 10:58+0100\n"
+"POT-Creation-Date: 2026-12-26 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/rcyay/aur.c:57
@@ -27,447 +27,534 @@ msgstr ""
 msgid "AUR search for providers of %s failed: %s\n"
 msgstr ""
 
-#: src/rcyay/aur.c:237 src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:239 src/rcyay/aur.c:365
 msgid "Out-of-date"
 msgstr ""
 
-#: src/rcyay/aur.c:240 src/rcyay/aur.c:418
-#, c-format
+#: src/rcyay/aur.c:242 src/rcyay/aur.c:420
 msgid "(orphaned)"
 msgstr ""
 
-#: src/rcyay/aur.c:271
+#: src/rcyay/aur.c:273
 #, c-format
 msgid "AUR search failed: %s\n"
 msgstr ""
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Repository"
 msgstr ""
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Name"
 msgstr ""
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Package Base"
 msgstr ""
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Version"
 msgstr ""
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Description"
 msgstr ""
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "URL"
 msgstr ""
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "AUR URL"
 msgstr ""
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Groups"
 msgstr ""
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Licenses"
 msgstr ""
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Provides"
 msgstr ""
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Depends On"
 msgstr ""
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Make Deps"
 msgstr ""
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Check Deps"
 msgstr ""
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Optional Deps"
 msgstr ""
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Conflicts With"
 msgstr ""
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Replaces"
 msgstr ""
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Keywords"
 msgstr ""
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Maintainer"
 msgstr ""
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Co-Maintainers"
 msgstr ""
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Votes"
 msgstr ""
 
-#: src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:365
 msgid "Popularity"
 msgstr ""
 
-#: src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:365
 msgid "First Submitted"
 msgstr ""
 
-#: src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:365
 msgid "Last Modified"
 msgstr ""
 
-#: src/rcyay/aur.c:468
+#: src/rcyay/aur.c:470
 #, c-format
 msgid "package '%s' was not found\n"
 msgstr ""
 
-#: src/rcyay/aur.c:522
-#, c-format
+#: src/rcyay/aur.c:524
 msgid "Searching AUR for updates...\n"
 msgstr ""
 
-#: src/rcyay/aur.c:538
+#: src/rcyay/aur.c:539 src/rcyay/build.c:735
+#, c-format
+msgid "%s: orphaned AUR package (no maintainer)\n"
+msgstr ""
+
+#: src/rcyay/aur.c:542
+#, c-format
+msgid "%s: flagged out-of-date in the AUR\n"
+msgstr ""
+
+#: src/rcyay/aur.c:546
 #, c-format
 msgid "%s: ignoring package upgrade (%s => %s)\n"
 msgstr ""
 
-#: src/rcyay/aur.c:556
+#: src/rcyay/aur.c:564
 #, c-format
 msgid "not in the AUR (nor in any repository): %s\n"
 msgstr ""
 
-#: src/rcyay/aur.c:560
-#, c-format
+#: src/rcyay/aur.c:568
 msgid " there is nothing to do in the AUR\n"
-msgstr ""
-
-#: src/rcyay/aur.c:646
-#, c-format
-msgid "package '%s' was not found in any repository\n"
 msgstr ""
 
 #: src/rcyay/aur.c:654
 #, c-format
+msgid "package '%s' was not found in any repository\n"
+msgstr ""
+
+#: src/rcyay/aur.c:662
+#, c-format
 msgid "package '%s' was found neither in the repositories nor in the AUR\n"
 msgstr ""
 
-#: src/rcyay/aur.c:667
+#: src/rcyay/aur.c:675
 #, c-format
 msgid "cannot fetch PKGBUILD of %s: %s\n"
 msgstr ""
 
-#: src/rcyay/aur.c:682
+#: src/rcyay/aur.c:690
 #, c-format
 msgid "download of %s failed: %s\n"
 msgstr ""
 
-#: src/rcyay/aur.c:691
-#, c-format
+#: src/rcyay/aur.c:699
 msgid "Updated:"
 msgstr ""
 
-#: src/rcyay/aur.c:691
-#, c-format
+#: src/rcyay/aur.c:699
 msgid "Downloaded:"
 msgstr ""
 
-#: src/rcyay/aur.c:709
-#, c-format
+#: src/rcyay/aur.c:717
 msgid "no targets specified (rcyay -G PACKAGE ...)\n"
 msgstr ""
 
-#: src/rcyay/args.c:66
-#, c-format
+#: src/rcyay/args.c:67
 msgid "only one operation may be used at a time\n"
 msgstr ""
 
-#: src/rcyay/args.c:110
+#: src/rcyay/args.c:111
 #, c-format
 msgid "unknown option: %s\n"
 msgstr ""
 
-#: src/rcyay/args.c:137 src/rcyay/args.c:182
+#: src/rcyay/args.c:164 src/rcyay/args.c:183 src/rcyay/args.c:228
 #, c-format
 msgid "option --%s requires an argument\n"
 msgstr ""
 
-#: src/rcyay/args.c:146
+#: src/rcyay/args.c:192
 #, c-format
 msgid "invalid argument '%s' for %s\n"
 msgstr ""
 
-#: src/rcyay/args.c:209
+#: src/rcyay/args.c:255
 #, c-format
 msgid "option -%c requires an argument\n"
 msgstr ""
 
-#: src/rcyay/build.c:115
+#: src/rcyay/build.c:118
 #, c-format
 msgid "There are %d AUR providers available for %s:\n"
 msgstr ""
 
-#: src/rcyay/build.c:118
-#, c-format
+#: src/rcyay/build.c:121
 msgid " [default]"
 msgstr ""
 
-#: src/rcyay/build.c:122
-#, c-format
+#: src/rcyay/build.c:125
 msgid "Enter a number (Enter = default): "
 msgstr ""
 
-#: src/rcyay/build.c:146
+#: src/rcyay/build.c:169
+#, c-format
+msgid "listed in nur-glibc.txt (%s)"
+msgstr ""
+
+#: src/rcyay/build.c:169
+msgid "listed in nur-glibc.txt"
+msgstr ""
+
+#: src/rcyay/build.c:181
+msgid "prebuilt binary package (use --force-musl to try anyway)"
+msgstr ""
+
+#: src/rcyay/build.c:189
+#, c-format
+msgid "source %s is a prebuilt binary (use --force-musl to try anyway)"
+msgstr ""
+
+#: src/rcyay/build.c:206
 #, c-format
 msgid "invalid pkgbase '%s'"
 msgstr ""
 
-#: src/rcyay/build.c:167 lib/libaur/rpc.c:442 lib/libaur/rpc.c:455
-#, c-format
+#: src/rcyay/build.c:227 lib/libaur/rpc.c:442 lib/libaur/rpc.c:455
 msgid "out of memory"
 msgstr ""
 
-#: src/rcyay/build.c:170
+#: src/rcyay/build.c:230
 #, c-format
 msgid " Downloading %s ...\n"
 msgstr ""
 
-#: src/rcyay/build.c:190
+#: src/rcyay/build.c:258
+#, c-format
+msgid "snapshot of %s has no %s"
+msgstr ""
+
+#: src/rcyay/build.c:265
+#, c-format
+msgid "%s (download %s: HTTP %ld, %lld bytes)"
+msgstr ""
+
+#: src/rcyay/build.c:272
+#, c-format
+msgid "warning: %s (HTTP %ld, %lld bytes) – downloading again\n"
+msgstr ""
+
+#: src/rcyay/build.c:283
 #, c-format
 msgid "pkgbase in .SRCINFO (%s) does not match %s"
 msgstr ""
 
-#: src/rcyay/build.c:235
+#: src/rcyay/build.c:328
 #, c-format
 msgid "==> Changes in %s since the last build%s\n"
 msgstr ""
 
-#: src/rcyay/build.c:242
-#, c-format
+#: src/rcyay/build.c:335
 msgid "   (no changes)\n"
 msgstr ""
 
-#: src/rcyay/build.c:247
+#: src/rcyay/build.c:340
 #, c-format
 msgid "PKGBUILD of %s (new)"
 msgstr ""
 
-#: src/rcyay/build.c:249
+#: src/rcyay/build.c:342
 #, c-format
 msgid "%s: PKGBUILD is missing\n"
 msgstr ""
 
-#: src/rcyay/build.c:372
+#: src/rcyay/build.c:466
 #, c-format
 msgid "Building %s %s ...\n"
 msgstr ""
 
-#: src/rcyay/build.c:381
+#: src/rcyay/build.c:475
 #, c-format
 msgid "makepkg -od failed for %s (%d)\n"
 msgstr ""
 
-#: src/rcyay/build.c:394
+#: src/rcyay/build.c:483
+#, c-format
+msgid "%s: cannot determine the new version: %s\n"
+msgstr ""
+
+#: src/rcyay/build.c:488
 #, c-format
 msgid " %s is up to date (%s) -- skipping\n"
 msgstr ""
 
-#: src/rcyay/build.c:398
+#: src/rcyay/build.c:492
 #, c-format
 msgid " %s: new version %s\n"
 msgstr ""
 
-#: src/rcyay/build.c:405
+#: src/rcyay/build.c:499
 #, c-format
 msgid "failed to build %s (makepkg: %d)\n"
 msgstr ""
 
-#: src/rcyay/build.c:410
+#: src/rcyay/build.c:504
 #, c-format
 msgid "makepkg --packagelist failed for %s\n"
 msgstr ""
 
-#: src/rcyay/build.c:418
+#: src/rcyay/build.c:512
 #, c-format
 msgid "package file is missing: %s\n"
 msgstr ""
 
-#: src/rcyay/build.c:430
+#: src/rcyay/build.c:524
 #, c-format
 msgid "%s: not all packages were built\n"
 msgstr ""
 
-#: src/rcyay/build.c:465
+#: src/rcyay/build.c:601
+#, c-format
+msgid "Build directory: %s\n"
+msgstr ""
+
+#: src/rcyay/build.c:602
+msgid "Remove ALL AUR build directories?"
+msgstr ""
+
+#: src/rcyay/build.c:603
+msgid "Remove AUR build files that are not needed?"
+msgstr ""
+
+#: src/rcyay/build.c:728
+#, c-format
+msgid ""
+"%s: orphaned since your last build (maintainer was %s) - anyone can adopt "
+"it\n"
+msgstr ""
+
+#: src/rcyay/build.c:731
+#, c-format
+msgid ""
+"%s: MAINTAINER CHANGED since your last build (%s -> %s) - check the PKGBUILD "
+"carefully\n"
+msgstr ""
+
+#: src/rcyay/build.c:732
+msgid "none"
+msgstr ""
+
+#: src/rcyay/build.c:745
 #, c-format
 msgid ""
 "\n"
 "%sRepo dependencies (%zu):%s"
 msgstr ""
 
-#: src/rcyay/build.c:467
-#, c-format
+#: src/rcyay/build.c:747
 msgid "[make]"
 msgstr ""
 
-#: src/rcyay/build.c:471
+#: src/rcyay/build.c:751
 #, c-format
 msgid ""
 "\n"
 "%sAUR packages (%zu):%s\n"
 msgstr ""
 
-#: src/rcyay/build.c:488
-#, c-format
+#: src/rcyay/build.c:766
+msgid "orphaned"
+msgstr ""
+
+#: src/rcyay/build.c:774
 msgid "make, removed afterwards"
 msgstr ""
 
-#: src/rcyay/build.c:488
-#, c-format
+#: src/rcyay/build.c:774
 msgid "dependency"
 msgstr ""
 
-#: src/rcyay/build.c:512
+#: src/rcyay/build.c:805
+#, c-format
+msgid "%s: ignoring invalid validpgpkeys entry '%s'\n"
+msgstr ""
+
+#: src/rcyay/build.c:882
+msgid "gpg not found - cannot check validpgpkeys\n"
+msgstr ""
+
+#: src/rcyay/build.c:902
+msgid "PGP keys need importing:\n"
+msgstr ""
+
+#: src/rcyay/build.c:905
+#, c-format
+msgid " -> %.*s, required by: %s\n"
+msgstr ""
+
+#: src/rcyay/build.c:908
+msgid ""
+"PGPFetch is off - makepkg will fail if the signatures cannot be verified\n"
+msgstr ""
+
+#: src/rcyay/build.c:911
+msgid "Import?"
+msgstr ""
+
+#: src/rcyay/build.c:912
+msgid ""
+"keys not imported - makepkg will fail if the signatures cannot be verified\n"
+msgstr ""
+
+#: src/rcyay/build.c:937
+msgid "Importing keys with gpg...\n"
+msgstr ""
+
+#: src/rcyay/build.c:939
+msgid "problem importing keys\n"
+msgstr ""
+
+#: src/rcyay/build.c:970
 #, c-format
 msgid "%s-%s is up to date -- skipping\n"
 msgstr ""
 
-#: src/rcyay/build.c:521
-#, c-format
+#: src/rcyay/build.c:979
 msgid " there is nothing to do\n"
 msgstr ""
 
-#: src/rcyay/build.c:529
+#: src/rcyay/build.c:987
 #, c-format
 msgid "cannot create build directory %s: %s\n"
 msgstr ""
 
-#: src/rcyay/build.c:543
-#, c-format
+#: src/rcyay/build.c:1002
 msgid "Resolving dependencies...\n"
 msgstr ""
 
-#: src/rcyay/build.c:579
+#: src/rcyay/build.c:1019
 #, c-format
+msgid ""
+"%s: arch=() does not list %s - building from source anyway (untested on "
+"musl)\n"
+msgstr ""
+
+#: src/rcyay/build.c:1048
 msgid "Proceed with building?"
 msgstr ""
 
-#: src/rcyay/build.c:588
-#, c-format
+#: src/rcyay/build.c:1057
 msgid "PKGBUILDs reviewed - build and install?"
 msgstr ""
 
-#: src/rcyay/build.c:606
-#, c-format
+#: src/rcyay/build.c:1080
 msgid "Installing repo dependencies...\n"
 msgstr ""
 
-#: src/rcyay/build.c:610
-#, c-format
+#: src/rcyay/build.c:1084
 msgid "failed to install repo dependencies\n"
 msgstr ""
 
-#: src/rcyay/build.c:634
+#: src/rcyay/build.c:1114
 #, c-format
 msgid "Installing %s...\n"
 msgstr ""
 
-#: src/rcyay/build.c:639
+#: src/rcyay/build.c:1119
 #, c-format
 msgid "failed to install %s\n"
 msgstr ""
 
-#: src/rcyay/build.c:657
+#: src/rcyay/build.c:1140
 #, c-format
 msgid "could not set install reason for %s\n"
 msgstr ""
 
-#: src/rcyay/build.c:671
-#, c-format
+#: src/rcyay/build.c:1165
+msgid ""
+"build failed - dependencies installed for it remain (remove with rcyay "
+"-Yc):\n"
+msgstr ""
+
+#: src/rcyay/build.c:1174
 msgid "Removing make dependencies...\n"
 msgstr ""
 
-#: src/rcyay/build.c:673
-#, c-format
+#: src/rcyay/build.c:1176
 msgid "could not remove (all) make dependencies\n"
 msgstr ""
 
+#: src/rcyay/build.c:1234
+msgid ""
+"usrkrnl was not updated, the packages are (retry: rcyay --kernel update)\n"
+msgstr ""
+
 #: src/rcyay/extra.c:44
-#, c-format
 msgid " no unneeded dependencies found\n"
 msgstr ""
 
 #: src/rcyay/extra.c:97
-#, c-format
 msgid "Installed packages"
 msgstr ""
 
 #: src/rcyay/extra.c:97
-#, c-format
 msgid "Explicitly installed"
 msgstr ""
 
 #: src/rcyay/extra.c:98
-#, c-format
 msgid "Installed as dependency"
 msgstr ""
 
 #: src/rcyay/extra.c:98
-#, c-format
 msgid "Foreign (AUR/locally built)"
 msgstr ""
 
 #: src/rcyay/extra.c:98
-#, c-format
 msgid "Total size"
 msgstr ""
 
 #: src/rcyay/extra.c:99
-#, c-format
 msgid "Size of foreign packages"
 msgstr ""
 
 #: src/rcyay/extra.c:99
-#, c-format
 msgid "Repositories"
 msgstr ""
 
@@ -484,7 +571,6 @@ msgid ""
 msgstr ""
 
 #: src/rcyay/extra.c:227
-#, c-format
 msgid "no packages found\n"
 msgstr ""
 
@@ -496,7 +582,6 @@ msgid ""
 msgstr ""
 
 #: src/rcyay/extra.c:263
-#, c-format
 msgid "invalid selection\n"
 msgstr ""
 
@@ -508,88 +593,133 @@ msgid ""
 msgstr ""
 
 #: src/rcyay/extra.c:299
-#, c-format
 msgid "In addition to all pacman operations:\n"
 msgstr ""
 
 #: src/rcyay/extra.c:300
-#, c-format
 msgid ""
 "    rcyay                      same as rcyay -Syu (upgrade repos and AUR)\n"
 msgstr ""
 
 #: src/rcyay/extra.c:301
-#, c-format
 msgid ""
 "    rcyay WORD ...             search repos+AUR and install a selection\n"
 msgstr ""
 
 #: src/rcyay/extra.c:302
-#, c-format
 msgid ""
 "    rcyay -S PACKAGE ...       repo package or AUR package (built with "
 "dependencies)\n"
 msgstr ""
 
 #: src/rcyay/extra.c:303
-#, c-format
 msgid ""
 "    rcyay -Ss/-Si WORD         also search the AUR / show AUR info "
 "(aur/...)\n"
 msgstr ""
 
 #: src/rcyay/extra.c:304
-#, c-format
 msgid "    rcyay -Syu | -Sua          upgrade repos+AUR | AUR only\n"
 msgstr ""
 
 #: src/rcyay/extra.c:305
-#, c-format
 msgid "    rcyay -G PKG | -Gp PKG     download build files | print PKGBUILD\n"
 msgstr ""
 
 #: src/rcyay/extra.c:306
-#, c-format
 msgid "    rcyay -Yc                  remove unneeded dependencies\n"
 msgstr ""
 
 #: src/rcyay/extra.c:307
-#, c-format
-msgid ""
-"    rcyay -Ps                  package statistics\n"
-"\n"
+msgid "    rcyay -Ps                  package statistics\n"
 msgstr ""
 
 #: src/rcyay/extra.c:308
-#, c-format
-msgid "rcyay options:\n"
+msgid ""
+"    rcyay -Pw                  Arch news since the last upgrade (-Syu shows "
+"them too)\n"
+"\n"
 msgstr ""
 
 #: src/rcyay/extra.c:309
-#, c-format
-msgid "    -a, --aur      AUR only         --repo          repositories only\n"
+msgid "rcyay options:\n"
 msgstr ""
 
 #: src/rcyay/extra.c:310
-#, c-format
+msgid "    -a, --aur      AUR only         --repo          repositories only\n"
+msgstr ""
+
+#: src/rcyay/extra.c:311
 msgid ""
 "    --devel        rebuild VCS packages (-git ...) when pkgver() is newer\n"
 msgstr ""
 
-#: src/rcyay/extra.c:311
-#, c-format
+#: src/rcyay/extra.c:312
 msgid ""
 "    --removemake / --noremovemake  remove make dependencies afterwards "
 "(default: yes)\n"
 msgstr ""
 
-#: src/rcyay/extra.c:312
-#, c-format
+#: src/rcyay/extra.c:313
 msgid ""
 "    --nodiff       do not show PKGBUILD/diff      --nocheck  skip check()\n"
 msgstr ""
 
 #: src/rcyay/extra.c:314
+msgid ""
+"    --pgpfetch / --nopgpfetch  import missing validpgpkeys with gpg "
+"(default: yes)\n"
+msgstr ""
+
+#: src/rcyay/extra.c:315
+msgid ""
+"    --force-musl   build -bin/binary-source packages on musl anyway (not nur-"
+"glibc.txt)\n"
+msgstr ""
+
+#: src/rcyay/extra.c:316
+msgid ""
+"    --provides list|apply  show VirtualProvides / update the package usrside-"
+"provides\n"
+msgstr ""
+
+#: src/rcyay/extra.c:317
+msgid ""
+"    --kernel check|update|rebuild|status  kernel usrkrnl (-Syu updates it, "
+"see KernelUpdate)\n"
+msgstr ""
+
+#: src/rcyay/extra.c:318
+msgid ""
+"\n"
+"services (rcyay-dienste, for busybox/runit/s6):\n"
+msgstr ""
+
+#: src/rcyay/extra.c:319
+msgid ""
+"    --services update|remove [UNIT...]  translate systemd units (hook; stdin "
+"if none)\n"
+msgstr ""
+
+#: src/rcyay/extra.c:320
+msgid ""
+"    --services list|apply               show services / re-enable all in the "
+"init\n"
+msgstr ""
+
+#: src/rcyay/extra.c:321
+msgid ""
+"    --enable / --disable NAME...        switch services on/off for every "
+"init\n"
+msgstr ""
+
+#: src/rcyay/extra.c:322
+msgid ""
+"    --init systemd|busybox|runit|s6     switch init, regenerate all "
+"services\n"
+msgstr ""
+
+#: src/rcyay/extra.c:324
 #, c-format
 msgid ""
 "    --aururl URL   --builddir DIR   --rcyayconf FILE (default %s)\n"
@@ -606,17 +736,18 @@ msgstr ""
 msgid "%s:%d: %s without a value\n"
 msgstr ""
 
-#: src/rcyay/rconf.c:100
+#: src/rcyay/rconf.c:104 src/rcyay/rconf.c:108 src/rcyay/rconf.c:114
+#: src/rcyay/rconf.c:118
 #, c-format
 msgid "%s:%d: %s: expected yes or no\n"
 msgstr ""
 
-#: src/rcyay/rconf.c:103
+#: src/rcyay/rconf.c:121
 #, c-format
 msgid "%s:%d: unknown setting %s\n"
 msgstr ""
 
-#: src/rcyay/rconf.c:122
+#: src/rcyay/rconf.c:144
 #, c-format
 msgid "cannot read configuration %s: %s\n"
 msgstr ""
@@ -634,108 +765,105 @@ msgid ""
 "Free software under the GNU General Public License, version 2 or later.\n"
 msgstr ""
 
-#: src/rcyay/rcyay.c:145
-#, c-format
+#: src/rcyay/rcyay.c:184
 msgid "-Y: only -Yc (remove unneeded dependencies) is supported\n"
 msgstr ""
 
-#: src/rcyay/rcyay.c:153
-#, c-format
-msgid "-P: only -Ps (statistics) is supported\n"
+#: src/rcyay/rcyay.c:194
+msgid "-P: only -Ps (statistics) and -Pw (Arch news) are supported\n"
 msgstr ""
 
-#: src/rcyay/run.c:258
+#: src/rcyay/run.c:295
 #, c-format
 msgid "rcyay: switching user failed: %s\n"
 msgstr ""
 
-#: src/rcyay/run.c:336
+#: src/rcyay/run.c:373
 #, c-format
 msgid "this step needs root privileges, but %s is missing\n"
 msgstr ""
 
-#: src/rcyay/run.c:384
+#: src/rcyay/run.c:421
 #, c-format
 msgid "Creating build user %s (makepkg never runs as root)\n"
 msgstr ""
 
-#: src/rcyay/run.c:394
+#: src/rcyay/run.c:431
 #, c-format
 msgid "neither useradd nor adduser found - build user %s is missing\n"
 msgstr ""
 
-#: src/rcyay/run.c:398
+#: src/rcyay/run.c:435
 #, c-format
 msgid "could not create build user %s\n"
 msgstr ""
 
-#: src/rcyay/run.c:403
+#: src/rcyay/run.c:440
 #, c-format
 msgid "build user %s is missing after creating it\n"
 msgstr ""
 
-#: src/rcyay/run.c:408
+#: src/rcyay/run.c:445
 #, c-format
 msgid "build user %s has UID 0 - makepkg must not run as root\n"
 msgstr ""
 
-#: lib/libaur/resolve.c:144
+#: lib/libaur/resolve.c:145
 #, c-format
 msgid "%s: cannot read .SRCINFO: %s"
 msgstr ""
 
-#: lib/libaur/resolve.c:145
-#, c-format
+#: lib/libaur/resolve.c:146
 msgid "unknown error"
 msgstr ""
 
-#: lib/libaur/resolve.c:162
+#: lib/libaur/resolve.c:176
 #, c-format
 msgid "%s: package %s missing in .SRCINFO"
 msgstr ""
 
-#: lib/libaur/resolve.c:167
+#: lib/libaur/resolve.c:196
 #, c-format
 msgid "%s: not available for architecture %s"
 msgstr ""
 
-#: lib/libaur/resolve.c:305
+#: lib/libaur/resolve.c:202
+#, c-format
+msgid "%s: only for glibc - %s"
+msgstr ""
+
+#: lib/libaur/resolve.c:342
 #, c-format
 msgid "dependency not found: %s (required by %s)"
 msgstr ""
 
-#: lib/libaur/resolve.c:384
-#, c-format
+#. Zyklus: Pfad ab b ausgeben
+#: lib/libaur/resolve.c:421
 msgid "dependency cycle:"
 msgstr ""
 
-#: lib/libaur/resolve.c:442
+#: lib/libaur/resolve.c:483
 #, c-format
 msgid "target not found in AUR: %s"
 msgstr ""
 
 #: lib/libaur/rpc.c:156
-#, c-format
 msgid "invalid JSON from AUR: "
 msgstr ""
 
 #: lib/libaur/rpc.c:161
-#, c-format
 msgid "invalid AUR response: "
 msgstr ""
 
 #: lib/libaur/rpc.c:161
-#, c-format
 msgid "no type"
 msgstr ""
 
 #: lib/libaur/rpc.c:164
-#, c-format
 msgid "AUR: "
 msgstr ""
 
 #: lib/libaur/rpc.c:272
-#, c-format
 msgid "curl initialisation failed"
 msgstr ""
 
@@ -745,71 +873,271 @@ msgid "%s: HTTP %ld"
 msgstr ""
 
 #: lib/libaur/rpc.c:388
-#, c-format
 msgid "invalid AUR response"
 msgstr ""
 
-#: lib/libaur/rpc.c:602
+#: lib/libaur/rpc.c:603
 #, c-format
 msgid "%s: unsafe path %s"
 msgstr ""
 
-#: lib/libaur/rpc.c:622
+#: lib/libaur/rpc.c:623
 #, c-format
 msgid "%s: unsafe hardlink %s"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:103
+#: lib/libaur/rpc.c:666
+#, c-format
+msgid "%s: archive is empty"
+msgstr ""
+
+#: lib/libaur/srcinfo.c:106
 #, c-format
 msgid "SRCINFO line %d: %s%s%s"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:169
-#, c-format
+#: lib/libaur/srcinfo.c:172
 msgid "no input"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:194
-#, c-format
+#: lib/libaur/srcinfo.c:197
 msgid "missing '='"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:201
-#, c-format
+#: lib/libaur/srcinfo.c:204
 msgid "empty key"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:207
-#, c-format
+#: lib/libaur/srcinfo.c:210
 msgid "unexpected pkgbase"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:213
-#, c-format
+#: lib/libaur/srcinfo.c:216
 msgid "pkgname before pkgbase"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:217
-#, c-format
+#: lib/libaur/srcinfo.c:220
 msgid "invalid or duplicate pkgname"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:227
-#, c-format
+#: lib/libaur/srcinfo.c:230
 msgid "field before pkgbase"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:249
-#, c-format
+#: lib/libaur/srcinfo.c:252
 msgid "no pkgbase"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:253
-#, c-format
+#: lib/libaur/srcinfo.c:256
 msgid "no pkgname"
 msgstr ""
 
-#: lib/libaur/srcinfo.c:257
-#, c-format
+#: lib/libaur/srcinfo.c:260
 msgid "missing pkgver or pkgrel"
+msgstr ""
+
+#: src/rcyay/dienste.c:512
+#, c-format
+msgid "%s: no service for %s - not enabled in the init\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:518
+#, c-format
+msgid "%s: %s is missing - oneshot service %s is not run at boot\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:543
+#, c-format
+msgid "%s: %s exists and is not a link - left alone\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:560
+#, c-format
+msgid ""
+"%s: %s is missing (s6-linux-init not set up) - only enabled for this boot\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:714
+#, c-format
+msgid "%s: provided by a package in %s/%s\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:737
+#, c-format
+msgid "%s: own service from %s\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:752
+#, c-format
+msgid "%s: %s\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:772
+#, c-format
+msgid "%s: translated for %s (%s)\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:773
+msgid "oneshot"
+msgstr ""
+
+#: src/rcyay/dienste.c:773
+msgid "supervised"
+msgstr ""
+
+#: src/rcyay/dienste.c:825
+#, c-format
+msgid "invalid service name '%s'\n"
+msgstr ""
+
+#. Nutzer-Units (pipewire …) gehören in die Sitzung, nicht ins Init
+#: src/rcyay/dienste.c:842
+#, c-format
+msgid ""
+" -> %s: user unit - start it from your session (e.g. niri spawn-at-startup), "
+"not translated\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:859
+msgid "this operation needs root privileges\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:870
+#, c-format
+msgid "Init is %s - systemd units are used directly\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:931
+#, c-format
+msgid "%s: no service to enable\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:950
+#, c-format
+msgid "Init is %s - use systemctl; recorded for other inits only\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:1014
+msgid "SERVICE"
+msgstr ""
+
+#: src/rcyay/dienste.c:1014
+msgid "ON"
+msgstr ""
+
+#: src/rcyay/dienste.c:1014
+msgid "SOURCE"
+msgstr ""
+
+#: src/rcyay/dienste.c:1020
+msgid "package (/etc/sv)"
+msgstr ""
+
+#: src/rcyay/dienste.c:1021
+msgid "overlay"
+msgstr ""
+
+#: src/rcyay/dienste.c:1022
+msgid "translated, oneshot"
+msgstr ""
+
+#: src/rcyay/dienste.c:1022
+msgid "translated"
+msgstr ""
+
+#: src/rcyay/dienste.c:1023
+msgid "not translated"
+msgstr ""
+
+#: src/rcyay/dienste.c:1024
+msgid "yes"
+msgstr ""
+
+#: src/rcyay/dienste.c:1088
+#, c-format
+msgid "invalid init '%s' (systemd, busybox, runit, s6)\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:1109
+#, c-format
+msgid "Init is now %s\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:1136
+#, c-format
+msgid "rcyay.conf: invalid Init = %s (systemd, busybox, runit, s6)\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:1157
+msgid "--init needs exactly one of: systemd, busybox, runit, s6\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:1179
+msgid "no service given\n"
+msgstr ""
+
+#: src/rcyay/dienste.c:1187
+#, c-format
+msgid "unknown --services command '%s' (update, remove, list, apply)\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:80
+#, c-format
+msgid ""
+"%s:%d: VirtualProvides: invalid entry '%s' (expected NAME or NAME=VERSION)\n"
+msgstr ""
+
+#. Liste leer: Metapaket entfernen – pacman verweigert das, solange
+#. * installierte Pakete die Einträge brauchen
+#: src/rcyay/vprov.c:305
+#, c-format
+msgid "VirtualProvides is empty - removing %s...\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:307
+#, c-format
+msgid "%s stays installed: installed packages still need what it provides\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:316
+#, c-format
+msgid "cannot create %s: %s\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:320
+#, c-format
+msgid "cannot create the package %s\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:323
+#, c-format
+msgid "VirtualProvides changed - installing %s %s...\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:325
+#, c-format
+msgid "failed to install %s (VirtualProvides)\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:347
+#, c-format
+msgid "--provides: unknown command '%s' (list, apply)\n"
+msgstr ""
+
+#: src/rcyay/vprov.c:354
+#, c-format
+msgid "%s is not up to date - run rcyay --provides apply (as root)\n"
+msgstr ""
+
+#: src/rcyay/news.c:114
+#, c-format
+msgid "could not fetch Arch news: %s\n"
+msgstr ""
+
+#: src/rcyay/news.c:135
+msgid "Arch news since your last upgrade - read before upgrading:\n"
+msgstr ""
+
+#: src/rcyay/news.c:148
+msgid "no Arch news since your last upgrade\n"
 msgstr ""
