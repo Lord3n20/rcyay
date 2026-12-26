@@ -9,4 +9,5 @@ rcyay_sources = files('''
   unit.h unit.c
   dienste.c
   vprov.c
+  news.c
 '''.split())

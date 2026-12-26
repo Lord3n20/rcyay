@@ -535,6 +535,12 @@ alpm_list_t *rc_aur_upgrades(alpm_list_t **devel)
 			missing = alpm_list_add(missing, (char *)name);
 			continue;
 		}
+		if(!p->maintainer) {
+			rc_warn(_("%s: orphaned AUR package (no maintainer)\n"), name);
+		}
+		if(p->outofdate) {
+			rc_warn(_("%s: flagged out-of-date in the AUR\n"), name);
+		}
 		if(alpm_pkg_vercmp(p->version, lv) > 0) {
 			if(ignored(name)) {
 				rc_warn(_("%s: ignoring package upgrade (%s => %s)\n"), name, lv, p->version);

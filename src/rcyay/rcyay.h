@@ -80,6 +80,9 @@ typedef struct {
 	char *cli_aururl, *cli_builddir;
 	int cli_pgpfetch;         /* 0 = aus rcyay.conf, 1 = --pgpfetch, 2 = --nopgpfetch */
 
+	int archnews;             /* Arch-News vor -Syu (ArchNews, Standard ja) */
+	char *newsurl;            /* NewsURL */
+
 	/* Laufzeit */
 	aur_ctx_t *ctx;
 	alpm_handle_t *handle;
@@ -166,6 +169,9 @@ int rc_vprov_satisfies(const char *dep);
 int rc_vprov_sync(void);
 int rc_vprov_main(const char *cmd);
 void rc_busybox_overwrite(void);
+
+/* news.c */
+int rc_news(int upgrade);
 
 /* extra.c */
 int rc_op_clean(void);

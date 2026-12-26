@@ -304,7 +304,8 @@ void rc_usage(void)
 	fputs(_("    rcyay -Syu | -Sua          upgrade repos+AUR | AUR only\n"), stdout);
 	fputs(_("    rcyay -G PKG | -Gp PKG     download build files | print PKGBUILD\n"), stdout);
 	fputs(_("    rcyay -Yc                  remove unneeded dependencies\n"), stdout);
-	fputs(_("    rcyay -Ps                  package statistics\n\n"), stdout);
+	fputs(_("    rcyay -Ps                  package statistics\n"), stdout);
+	fputs(_("    rcyay -Pw                  Arch news since the last upgrade (-Syu shows them too)\n\n"), stdout);
 	fputs(_("rcyay options:\n"), stdout);
 	fputs(_("    -a, --aur      AUR only         --repo          repositories only\n"), stdout);
 	fputs(_("    --devel        rebuild VCS packages (-git ...) when pkgver() is newer\n"), stdout);

@@ -68,6 +68,7 @@ cat > "$W/rcyay.conf" <<C
 [options]
 AURURL = http://127.0.0.1:$PORT
 RepoGitURL = http://127.0.0.1:$PORT/gitlab
+NewsURL = http://127.0.0.1:$PORT/feeds/news/
 BuildDir = $W/bau-root
 PGPKeyserver = hkp://127.0.0.1:$PORT
 Overlay = $W/overlay
@@ -377,6 +378,39 @@ yes y | R -Scc --aur; r=$?
 check "-Scc entfernt alle Bauordner" bash -c "[ $r = 0 ] && [ ! -e '$B/rc-hello' ]"
 RU -S --noconfirm rc-hello >/dev/null; RU -Sc --noconfirm; r=$?
 check "Nutzer: -Sc (AUR + Paketcache über sudo)" [ $r = 0 ]
+
+# ---------- Maintainer-Wechsel, verwaist, out-of-date ----------
+aufraeumen; rm -rf "$B"
+R -S --noconfirm rc-hello; r=$?
+check "Maintainer nach Bau gemerkt" bash -c "[ $r = 0 ] && [ \"\$(cat '$B/.maint/rc-hello')\" = rcyay-test ]"
+check "Plan nennt den Maintainer" has "{rcyay-test}"
+check "gleicher Maintainer: keine Warnung" hasnot "MAINTAINER CHANGED"
+echo boese-person > "$W/aur/rc-hello.maint"
+yes '' | R -S rc-hello; r=$?
+check "Wechsel: Warnung" has "MAINTAINER CHANGED since your last build (rcyay-test -> boese-person)"
+check "Wechsel: Vorgabe nein" bash -c "[ $r != 0 ] && [ \"\$(cat '$B/.maint/rc-hello')\" = rcyay-test ]"
+R -S --noconfirm rc-hello; r=$?
+check "Wechsel mit --noconfirm: warnt und baut" bash -c "[ $r = 0 ] && grep -q 'MAINTAINER CHANGED' '$W/out'"
+check "neuer Maintainer gemerkt" grep -qx boese-person "$B/.maint/rc-hello"
+: > "$W/aur/rc-hello.maint"
+R -S --noconfirm rc-hello
+check "seit dem Bau verwaist" has "orphaned since your last build (maintainer was boese-person)"
+echo 1700000000 > "$W/aur/rc-hello.outofdate"
+R -Sua --noconfirm
+check "-Sua nennt verwaiste Pakete" has "rc-hello: orphaned AUR package"
+check "-Sua nennt out-of-date" has "rc-hello: flagged out-of-date"
+rm -f "$W/aur/rc-hello.maint" "$W/aur/rc-hello.outofdate"
+
+# ---------- Arch-News ----------
+R -Pw; r=$?
+check "-Pw zeigt neue Nachricht" bash -c "[ $r = 0 ] && grep -q '2100-01-01 rcyay Testnachricht & Handeingriff \\[31m' '$W/out'"
+check "-Pw ohne alte Nachricht" hasnot "alte Nachricht"
+check "-Pw ohne Steuerzeichen" bash -c "! grep -q \$'\\e\\[31m' '$W/out'"
+yes n | R -Syu
+check "-Syu zeigt News" has "rcyay Testnachricht"
+{ cat "$W/rcyay.conf"; echo "ArchNews = no"; } > "$W/rcyay-ohne.conf"
+yes n | "$RCYAY" --config "$W/pacman.conf" --rcyayconf "$W/rcyay-ohne.conf" -Syu >"$W/out" 2>&1
+check "ArchNews = no" hasnot "rcyay Testnachricht"
 
 # ---------- Server-Protokoll ----------
 check "Snapshots nur einmal je Lauf geholt" bash -c "! grep -q 'snapshot/rc-split.tar.gz' '$W/server.log' || [ \$(grep -c 'snapshot/rc-split.tar.gz' '$W/server.log') -le 2 ]"

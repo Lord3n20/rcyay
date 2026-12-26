@@ -11,3 +11,4 @@ lib/libaur/rpc.c
 lib/libaur/srcinfo.c
 src/rcyay/dienste.c
 src/rcyay/vprov.c
+src/rcyay/news.c
