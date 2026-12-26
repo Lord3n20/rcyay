@@ -114,6 +114,11 @@ int rc_news(int upgrade)
 		rc_warn(_("could not fetch Arch news: %s\n"), R.ctx->error);
 		return 1;
 	}
+	if(status >= 400) {
+		rc_warn(_("could not fetch Arch news: %s\n"), R.newsurl);
+		free(body);
+		return 1;
+	}
 	for(const char *s = body; (s = strstr(s, "<item>")); ) {
 		const char *end = strstr(s, "</item>");
 		char *title, *link, *date;

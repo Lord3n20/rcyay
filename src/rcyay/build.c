@@ -326,9 +326,13 @@ static void review(job_t *j)
 		int r;
 		fputs(config->colstr.title, stdout);
 		printf(_("==> Changes in %s since the last build%s\n"), j->b->pkgbase, config->colstr.nocolor);
+		r = -1;
 		if(rc_have_program("git")) {
 			r = rc_run(argv_git, NULL, (uid_t)-1, (gid_t)-1, NULL, NULL);
-		} else {
+		}
+		/* git scheitert z. B. in einem Ordner mit kaputtem .git – nie ohne
+		 * Diff zum Bestätigen kommen */
+		if(r != 0 && r != 1) {
 			r = rc_run(argv_diff, NULL, (uid_t)-1, (gid_t)-1, NULL, NULL);
 		}
 		if(r == 0) {
