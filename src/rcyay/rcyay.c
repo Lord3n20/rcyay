@@ -188,8 +188,10 @@ int main(int argc, char *argv[])
 		case 'P':
 			if(R.cnt['s']) {
 				ret = rc_op_stats();
+			} else if(R.cnt['w']) {
+				ret = rc_news(0);
 			} else {
-				rc_err(_("-P: only -Ps (statistics) is supported\n"));
+				rc_err(_("-P: only -Ps (statistics) and -Pw (Arch news) are supported\n"));
 				ret = 1;
 			}
 			break;

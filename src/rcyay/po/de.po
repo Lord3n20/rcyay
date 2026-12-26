@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: rcyay 0.1.0\n"
 "Report-Msgid-Bugs-To: rcyay\n"
+"POT-Creation-Date: 2026-12-26 19:30+0100\n"
 "PO-Revision-Date: 2026-11-26 12:00+0100\n"
 "Last-Translator: rcyay developers\n"
 "Language-Team: German\n"
@@ -24,443 +25,547 @@ msgstr "AUR-Abfrage fehlgeschlagen: %s\n"
 msgid "AUR search for providers of %s failed: %s\n"
 msgstr "AUR-Suche nach Anbietern von %s fehlgeschlagen: %s\n"
 
-#: src/rcyay/aur.c:237 src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:239 src/rcyay/aur.c:365
 msgid "Out-of-date"
 msgstr "Veraltet"
 
-#: src/rcyay/aur.c:240 src/rcyay/aur.c:418
-#, c-format
+#: src/rcyay/aur.c:242 src/rcyay/aur.c:420
 msgid "(orphaned)"
 msgstr "(verwaist)"
 
-#: src/rcyay/aur.c:271
+#: src/rcyay/aur.c:273
 #, c-format
 msgid "AUR search failed: %s\n"
 msgstr "AUR-Suche fehlgeschlagen: %s\n"
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Repository"
 msgstr "Repositorium"
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Name"
 msgstr "Name"
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Package Base"
 msgstr "Paketbasis"
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Version"
 msgstr "Version"
 
-#: src/rcyay/aur.c:359
-#, c-format
+#: src/rcyay/aur.c:361
 msgid "Description"
 msgstr "Beschreibung"
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "URL"
 msgstr "URL"
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "AUR URL"
 msgstr "AUR-URL"
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Groups"
 msgstr "Gruppen"
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Licenses"
 msgstr "Lizenzen"
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Provides"
 msgstr "Stellt bereit"
 
-#: src/rcyay/aur.c:360
-#, c-format
+#: src/rcyay/aur.c:362
 msgid "Depends On"
 msgstr "Hängt ab von"
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Make Deps"
 msgstr "Bauabhängigkeiten"
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Check Deps"
 msgstr "Prüfabhängigkeiten"
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Optional Deps"
 msgstr "Optionale Abhängigkeiten"
 
-#: src/rcyay/aur.c:361
-#, c-format
+#: src/rcyay/aur.c:363
 msgid "Conflicts With"
 msgstr "In Konflikt mit"
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Replaces"
 msgstr "Ersetzt"
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Keywords"
 msgstr "Schlagwörter"
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Maintainer"
 msgstr "Betreuer"
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Co-Maintainers"
 msgstr "Mitbetreuer"
 
-#: src/rcyay/aur.c:362
-#, c-format
+#: src/rcyay/aur.c:364
 msgid "Votes"
 msgstr "Stimmen"
 
-#: src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:365
 msgid "Popularity"
 msgstr "Beliebtheit"
 
-#: src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:365
 msgid "First Submitted"
 msgstr "Eingereicht"
 
-#: src/rcyay/aur.c:363
-#, c-format
+#: src/rcyay/aur.c:365
 msgid "Last Modified"
 msgstr "Zuletzt geändert"
 
-#: src/rcyay/aur.c:468
+#: src/rcyay/aur.c:470
 #, c-format
 msgid "package '%s' was not found\n"
 msgstr "Paket '%s' wurde nicht gefunden\n"
 
-#: src/rcyay/aur.c:522
-#, c-format
+#: src/rcyay/aur.c:524
 msgid "Searching AUR for updates...\n"
 msgstr "Suche nach AUR-Aktualisierungen...\n"
 
-#: src/rcyay/aur.c:538
+#: src/rcyay/aur.c:539 src/rcyay/build.c:735
+#, c-format
+msgid "%s: orphaned AUR package (no maintainer)\n"
+msgstr "%s: verwaistes AUR-Paket (ohne Maintainer)\n"
+
+#: src/rcyay/aur.c:542
+#, c-format
+msgid "%s: flagged out-of-date in the AUR\n"
+msgstr "%s: im AUR als veraltet markiert\n"
+
+#: src/rcyay/aur.c:546
 #, c-format
 msgid "%s: ignoring package upgrade (%s => %s)\n"
 msgstr "%s: Aktualisierung wird ignoriert (%s => %s)\n"
 
-#: src/rcyay/aur.c:556
+#: src/rcyay/aur.c:564
 #, c-format
 msgid "not in the AUR (nor in any repository): %s\n"
 msgstr "Nicht im AUR (und in keinem Repo): %s\n"
 
-#: src/rcyay/aur.c:560
-#, c-format
+#: src/rcyay/aur.c:568
 msgid " there is nothing to do in the AUR\n"
 msgstr " Im AUR gibt es nichts zu tun\n"
 
-#: src/rcyay/aur.c:646
+#: src/rcyay/aur.c:654
 #, c-format
 msgid "package '%s' was not found in any repository\n"
 msgstr "Paket '%s' wurde in keinem Repo gefunden\n"
 
-#: src/rcyay/aur.c:654
+#: src/rcyay/aur.c:662
 #, c-format
 msgid "package '%s' was found neither in the repositories nor in the AUR\n"
 msgstr "Paket '%s' wurde weder in den Repos noch im AUR gefunden\n"
 
-#: src/rcyay/aur.c:667
+#: src/rcyay/aur.c:675
 #, c-format
 msgid "cannot fetch PKGBUILD of %s: %s\n"
 msgstr "PKGBUILD von %s nicht abrufbar: %s\n"
 
-#: src/rcyay/aur.c:682
+#: src/rcyay/aur.c:690
 #, c-format
 msgid "download of %s failed: %s\n"
 msgstr "Download von %s fehlgeschlagen: %s\n"
 
-#: src/rcyay/aur.c:691
-#, c-format
+#: src/rcyay/aur.c:699
 msgid "Updated:"
 msgstr "Aktualisiert:"
 
-#: src/rcyay/aur.c:691
-#, c-format
+#: src/rcyay/aur.c:699
 msgid "Downloaded:"
 msgstr "Geholt:"
 
-#: src/rcyay/aur.c:709
-#, c-format
+#: src/rcyay/aur.c:717
 msgid "no targets specified (rcyay -G PACKAGE ...)\n"
 msgstr "Keine Ziele angegeben (rcyay -G PAKET …)\n"
 
-#: src/rcyay/args.c:66
-#, c-format
+#: src/rcyay/args.c:67
 msgid "only one operation may be used at a time\n"
 msgstr "Es darf nur eine Operation gleichzeitig verwendet werden.\n"
 
-#: src/rcyay/args.c:110
+#: src/rcyay/args.c:111
 #, c-format
 msgid "unknown option: %s\n"
 msgstr "Unbekannte Option: %s\n"
 
-#: src/rcyay/args.c:137 src/rcyay/args.c:182
+#: src/rcyay/args.c:164 src/rcyay/args.c:183 src/rcyay/args.c:228
 #, c-format
 msgid "option --%s requires an argument\n"
 msgstr "Option --%s braucht ein Argument\n"
 
-#: src/rcyay/args.c:146
+#: src/rcyay/args.c:192
 #, c-format
 msgid "invalid argument '%s' for %s\n"
 msgstr "Ungültiges Argument '%s' für %s\n"
 
-#: src/rcyay/args.c:209
+#: src/rcyay/args.c:255
 #, c-format
 msgid "option -%c requires an argument\n"
 msgstr "Option -%c braucht ein Argument\n"
 
-#: src/rcyay/build.c:115
+#: src/rcyay/build.c:118
 #, c-format
 msgid "There are %d AUR providers available for %s:\n"
 msgstr "Es gibt %d AUR-Anbieter für %s:\n"
 
-#: src/rcyay/build.c:118
-#, c-format
+#: src/rcyay/build.c:121
 msgid " [default]"
 msgstr " [Standard]"
 
-#: src/rcyay/build.c:122
-#, c-format
+#: src/rcyay/build.c:125
 msgid "Enter a number (Enter = default): "
 msgstr "Auswahl (Eingabe = Standard): "
 
-#: src/rcyay/build.c:146
+#: src/rcyay/build.c:169
+#, c-format
+msgid "listed in nur-glibc.txt (%s)"
+msgstr "steht in nur-glibc.txt (%s)"
+
+#: src/rcyay/build.c:169
+msgid "listed in nur-glibc.txt"
+msgstr "steht in nur-glibc.txt"
+
+#: src/rcyay/build.c:181
+msgid "prebuilt binary package (use --force-musl to try anyway)"
+msgstr "fertiges Binärpaket (mit --force-musl trotzdem versuchen)"
+
+#: src/rcyay/build.c:189
+#, c-format
+msgid "source %s is a prebuilt binary (use --force-musl to try anyway)"
+msgstr ""
+"Quelle %s ist ein fertiges Binärpaket (mit --force-musl trotzdem versuchen)"
+
+#: src/rcyay/build.c:206
 #, c-format
 msgid "invalid pkgbase '%s'"
 msgstr "ungültiger pkgbase '%s'"
 
-#: src/rcyay/build.c:167 lib/libaur/rpc.c:442 lib/libaur/rpc.c:455
-#, c-format
+#: src/rcyay/build.c:227 lib/libaur/rpc.c:442 lib/libaur/rpc.c:455
 msgid "out of memory"
 msgstr "Speicher erschöpft"
 
-#: src/rcyay/build.c:170
+#: src/rcyay/build.c:230
 #, c-format
 msgid " Downloading %s ...\n"
 msgstr " Hole %s ...\n"
 
-#: src/rcyay/build.c:190
+#: src/rcyay/build.c:258
+#, c-format
+msgid "snapshot of %s has no %s"
+msgstr "Snapshot von %s enthält kein %s"
+
+#: src/rcyay/build.c:265
+#, c-format
+msgid "%s (download %s: HTTP %ld, %lld bytes)"
+msgstr "%s (Download %s: HTTP %ld, %lld Bytes)"
+
+#: src/rcyay/build.c:272
+#, c-format
+msgid "warning: %s (HTTP %ld, %lld bytes) – downloading again\n"
+msgstr "Warnung: %s (HTTP %ld, %lld Bytes) – lade erneut\n"
+
+#: src/rcyay/build.c:283
 #, c-format
 msgid "pkgbase in .SRCINFO (%s) does not match %s"
 msgstr "pkgbase in .SRCINFO (%s) passt nicht zu %s"
 
-#: src/rcyay/build.c:235
+#: src/rcyay/build.c:328
 #, c-format
 msgid "==> Changes in %s since the last build%s\n"
 msgstr "==> Änderungen in %s seit dem letzten Bau%s\n"
 
-#: src/rcyay/build.c:242
-#, c-format
+#: src/rcyay/build.c:335
 msgid "   (no changes)\n"
 msgstr "   (keine Änderungen)\n"
 
-#: src/rcyay/build.c:247
+#: src/rcyay/build.c:340
 #, c-format
 msgid "PKGBUILD of %s (new)"
 msgstr "PKGBUILD von %s (neu)"
 
-#: src/rcyay/build.c:249
+#: src/rcyay/build.c:342
 #, c-format
 msgid "%s: PKGBUILD is missing\n"
 msgstr "%s: PKGBUILD fehlt\n"
 
-#: src/rcyay/build.c:372
+#: src/rcyay/build.c:466
 #, c-format
 msgid "Building %s %s ...\n"
 msgstr "Baue %s %s ...\n"
 
-#: src/rcyay/build.c:381
+#: src/rcyay/build.c:475
 #, c-format
 msgid "makepkg -od failed for %s (%d)\n"
 msgstr "makepkg -od für %s fehlgeschlagen (%d)\n"
 
-#: src/rcyay/build.c:394
+#: src/rcyay/build.c:483
+#, c-format
+msgid "%s: cannot determine the new version: %s\n"
+msgstr "%s: neue Version nicht bestimmbar: %s\n"
+
+#: src/rcyay/build.c:488
 #, c-format
 msgid " %s is up to date (%s) -- skipping\n"
 msgstr " %s ist aktuell (%s) -- übersprungen\n"
 
-#: src/rcyay/build.c:398
+#: src/rcyay/build.c:492
 #, c-format
 msgid " %s: new version %s\n"
 msgstr " %s: neue Version %s\n"
 
-#: src/rcyay/build.c:405
+#: src/rcyay/build.c:499
 #, c-format
 msgid "failed to build %s (makepkg: %d)\n"
 msgstr "Bau von %s fehlgeschlagen (makepkg: %d)\n"
 
-#: src/rcyay/build.c:410
+#: src/rcyay/build.c:504
 #, c-format
 msgid "makepkg --packagelist failed for %s\n"
 msgstr "makepkg --packagelist für %s fehlgeschlagen\n"
 
-#: src/rcyay/build.c:418
+#: src/rcyay/build.c:512
 #, c-format
 msgid "package file is missing: %s\n"
 msgstr "Paketdatei fehlt: %s\n"
 
-#: src/rcyay/build.c:430
+#: src/rcyay/build.c:524
 #, c-format
 msgid "%s: not all packages were built\n"
 msgstr "%s: nicht alle Pakete gebaut\n"
 
-#: src/rcyay/build.c:465
+#: src/rcyay/build.c:601
 #, c-format
-msgid "\n%sRepo dependencies (%zu):%s"
-msgstr "\n%sRepo-Abhängigkeiten (%zu):%s"
+msgid "Build directory: %s\n"
+msgstr "Bauordner: %s\n"
 
-#: src/rcyay/build.c:467
+#: src/rcyay/build.c:602
+msgid "Remove ALL AUR build directories?"
+msgstr "ALLE AUR-Bauordner entfernen?"
+
+#: src/rcyay/build.c:603
+msgid "Remove AUR build files that are not needed?"
+msgstr "Nicht benötigte AUR-Baudateien entfernen?"
+
+#: src/rcyay/build.c:728
 #, c-format
+msgid ""
+"%s: orphaned since your last build (maintainer was %s) - anyone can adopt "
+"it\n"
+msgstr "%s: seit dem letzten Bau verwaist (Maintainer war %s) – jeder kann es übernehmen\n"
+
+#: src/rcyay/build.c:731
+#, c-format
+msgid ""
+"%s: MAINTAINER CHANGED since your last build (%s -> %s) - check the PKGBUILD "
+"carefully\n"
+msgstr "%s: MAINTAINER GEWECHSELT seit dem letzten Bau (%s -> %s) – PKGBUILD genau prüfen\n"
+
+#: src/rcyay/build.c:732
+msgid "none"
+msgstr "keiner"
+
+#: src/rcyay/build.c:745
+#, c-format
+msgid ""
+"\n"
+"%sRepo dependencies (%zu):%s"
+msgstr ""
+"\n"
+"%sRepo-Abhängigkeiten (%zu):%s"
+
+#: src/rcyay/build.c:747
 msgid "[make]"
 msgstr "[Bau]"
 
-#: src/rcyay/build.c:471
+#: src/rcyay/build.c:751
 #, c-format
-msgid "\n%sAUR packages (%zu):%s\n"
-msgstr "\n%sAUR-Pakete (%zu):%s\n"
+msgid ""
+"\n"
+"%sAUR packages (%zu):%s\n"
+msgstr ""
+"\n"
+"%sAUR-Pakete (%zu):%s\n"
 
-#: src/rcyay/build.c:488
-#, c-format
+#: src/rcyay/build.c:766
+msgid "orphaned"
+msgstr "verwaist"
+
+#: src/rcyay/build.c:774
 msgid "make, removed afterwards"
 msgstr "Bau, wird wieder entfernt"
 
-#: src/rcyay/build.c:488
-#, c-format
+#: src/rcyay/build.c:774
 msgid "dependency"
 msgstr "Abhängigkeit"
 
-#: src/rcyay/build.c:512
+#: src/rcyay/build.c:805
+#, c-format
+msgid "%s: ignoring invalid validpgpkeys entry '%s'\n"
+msgstr "%s: ungültiger validpgpkeys-Eintrag „%s“ wird ignoriert\n"
+
+#: src/rcyay/build.c:882
+msgid "gpg not found - cannot check validpgpkeys\n"
+msgstr "gpg nicht gefunden – validpgpkeys kann nicht geprüft werden\n"
+
+#: src/rcyay/build.c:902
+msgid "PGP keys need importing:\n"
+msgstr "PGP-Schlüssel müssen importiert werden:\n"
+
+#: src/rcyay/build.c:905
+#, c-format
+msgid " -> %.*s, required by: %s\n"
+msgstr " -> %.*s, benötigt von: %s\n"
+
+#: src/rcyay/build.c:908
+msgid ""
+"PGPFetch is off - makepkg will fail if the signatures cannot be verified\n"
+msgstr ""
+"PGPFetch ist aus – makepkg scheitert, wenn die Signaturen nicht geprüft "
+"werden können\n"
+
+#: src/rcyay/build.c:911
+msgid "Import?"
+msgstr "Importieren?"
+
+#: src/rcyay/build.c:912
+msgid ""
+"keys not imported - makepkg will fail if the signatures cannot be verified\n"
+msgstr ""
+"Schlüssel nicht importiert – makepkg scheitert, wenn die Signaturen nicht "
+"geprüft werden können\n"
+
+#: src/rcyay/build.c:937
+msgid "Importing keys with gpg...\n"
+msgstr "Importiere Schlüssel mit gpg...\n"
+
+#: src/rcyay/build.c:939
+msgid "problem importing keys\n"
+msgstr "Problem beim Importieren der Schlüssel\n"
+
+#: src/rcyay/build.c:970
 #, c-format
 msgid "%s-%s is up to date -- skipping\n"
 msgstr "%s-%s ist aktuell -- übersprungen\n"
 
-#: src/rcyay/build.c:521
-#, c-format
+#: src/rcyay/build.c:979
 msgid " there is nothing to do\n"
 msgstr " Es gibt nichts zu tun\n"
 
-#: src/rcyay/build.c:529
+#: src/rcyay/build.c:987
 #, c-format
 msgid "cannot create build directory %s: %s\n"
 msgstr "Bauordner %s nicht anlegbar: %s\n"
 
-#: src/rcyay/build.c:543
-#, c-format
+#: src/rcyay/build.c:1002
 msgid "Resolving dependencies...\n"
 msgstr "Löse Abhängigkeiten auf...\n"
 
-#: src/rcyay/build.c:579
+#: src/rcyay/build.c:1019
 #, c-format
+msgid ""
+"%s: arch=() does not list %s - building from source anyway (untested on "
+"musl)\n"
+msgstr ""
+"%s: arch=() nennt %s nicht – wird trotzdem aus Quellen gebaut (ungetestet "
+"auf musl)\n"
+
+#: src/rcyay/build.c:1048
 msgid "Proceed with building?"
 msgstr "Mit dem Bau fortfahren?"
 
-#: src/rcyay/build.c:588
-#, c-format
+#: src/rcyay/build.c:1057
 msgid "PKGBUILDs reviewed - build and install?"
 msgstr "PKGBUILDs geprüft – bauen und installieren?"
 
-#: src/rcyay/build.c:606
-#, c-format
+#: src/rcyay/build.c:1080
 msgid "Installing repo dependencies...\n"
 msgstr "Installiere Repo-Abhängigkeiten...\n"
 
-#: src/rcyay/build.c:610
-#, c-format
+#: src/rcyay/build.c:1084
 msgid "failed to install repo dependencies\n"
 msgstr "Installation der Repo-Abhängigkeiten fehlgeschlagen\n"
 
-#: src/rcyay/build.c:634
+#: src/rcyay/build.c:1114
 #, c-format
 msgid "Installing %s...\n"
 msgstr "Installiere %s...\n"
 
-#: src/rcyay/build.c:639
+#: src/rcyay/build.c:1119
 #, c-format
 msgid "failed to install %s\n"
 msgstr "Installation von %s fehlgeschlagen\n"
 
-#: src/rcyay/build.c:657
+#: src/rcyay/build.c:1140
 #, c-format
 msgid "could not set install reason for %s\n"
 msgstr "Installationsgrund für %s nicht gesetzt\n"
 
-#: src/rcyay/build.c:671
-#, c-format
+#: src/rcyay/build.c:1165
+msgid ""
+"build failed - dependencies installed for it remain (remove with rcyay "
+"-Yc):\n"
+msgstr ""
+"Bau gescheitert – dafür installierte Abhängigkeiten bleiben (entfernen mit "
+"rcyay -Yc):\n"
+
+#: src/rcyay/build.c:1174
 msgid "Removing make dependencies...\n"
 msgstr "Entferne Bauabhängigkeiten...\n"
 
-#: src/rcyay/build.c:673
-#, c-format
+#: src/rcyay/build.c:1176
 msgid "could not remove (all) make dependencies\n"
 msgstr "Bauabhängigkeiten konnten nicht (alle) entfernt werden\n"
 
+#: src/rcyay/build.c:1234
+msgid ""
+"usrkrnl was not updated, the packages are (retry: rcyay --kernel update)\n"
+msgstr "usrkrnl wurde nicht aktualisiert, die Pakete schon (erneut: rcyay --kernel update)\n"
+
 #: src/rcyay/extra.c:44
-#, c-format
 msgid " no unneeded dependencies found\n"
 msgstr " Keine unnötigen Abhängigkeiten gefunden.\n"
 
 #: src/rcyay/extra.c:97
-#, c-format
 msgid "Installed packages"
 msgstr "Installierte Pakete"
 
 #: src/rcyay/extra.c:97
-#, c-format
 msgid "Explicitly installed"
 msgstr "Ausdrücklich installiert"
 
 #: src/rcyay/extra.c:98
-#, c-format
 msgid "Installed as dependency"
 msgstr "Als Abhängigkeit installiert"
 
 #: src/rcyay/extra.c:98
-#, c-format
 msgid "Foreign (AUR/locally built)"
 msgstr "Fremd (AUR/lokal gebaut)"
 
 #: src/rcyay/extra.c:98
-#, c-format
 msgid "Total size"
 msgstr "Gesamtgröße"
 
 #: src/rcyay/extra.c:99
-#, c-format
 msgid "Size of foreign packages"
 msgstr "Größe fremder Pakete"
 
 #: src/rcyay/extra.c:99
-#, c-format
 msgid "Repositories"
 msgstr "Repositorien"
 
@@ -471,103 +576,201 @@ msgstr "%s==> rcyay v%s – Paketstatistik%s\n"
 
 #: src/rcyay/extra.c:121
 #, c-format
-msgid "\n%s==> Ten biggest packages%s\n"
-msgstr "\n%s==> Zehn größte Pakete%s\n"
+msgid ""
+"\n"
+"%s==> Ten biggest packages%s\n"
+msgstr ""
+"\n"
+"%s==> Zehn größte Pakete%s\n"
 
 #: src/rcyay/extra.c:227
-#, c-format
 msgid "no packages found\n"
 msgstr "Keine Pakete gefunden.\n"
 
 #: src/rcyay/extra.c:248
 #, c-format
-msgid "%s==>%s Packages to install (eg: 1 2 3, 1-3 or ^4):\n%s==>%s "
-msgstr "%s==>%s Pakete zum Installieren (z. B. 1 2 3, 1-3, ^4):\n%s==>%s "
+msgid ""
+"%s==>%s Packages to install (eg: 1 2 3, 1-3 or ^4):\n"
+"%s==>%s "
+msgstr ""
+"%s==>%s Pakete zum Installieren (z. B. 1 2 3, 1-3, ^4):\n"
+"%s==>%s "
 
 #: src/rcyay/extra.c:263
-#, c-format
 msgid "invalid selection\n"
 msgstr "Ungültige Auswahl\n"
 
 #: src/rcyay/extra.c:298
 #, c-format
-msgid "rcyay v%s - pacman with AUR support (UsrsideOS)\n\n"
-msgstr "rcyay v%s – pacman mit AUR (UsrsideOS)\n\n"
+msgid ""
+"rcyay v%s - pacman with AUR support (UsrsideOS)\n"
+"\n"
+msgstr ""
+"rcyay v%s – pacman mit AUR (UsrsideOS)\n"
+"\n"
 
 #: src/rcyay/extra.c:299
-#, c-format
 msgid "In addition to all pacman operations:\n"
 msgstr "Zusätzlich zu allen pacman-Operationen:\n"
 
 #: src/rcyay/extra.c:300
-#, c-format
-msgid "    rcyay                      same as rcyay -Syu (upgrade repos and AUR)\n"
-msgstr "    rcyay                      wie rcyay -Syu (Repos und AUR aktualisieren)\n"
+msgid ""
+"    rcyay                      same as rcyay -Syu (upgrade repos and AUR)\n"
+msgstr ""
+"    rcyay                      wie rcyay -Syu (Repos und AUR aktualisieren)\n"
 
 #: src/rcyay/extra.c:301
-#, c-format
-msgid "    rcyay WORD ...             search repos+AUR and install a selection\n"
-msgstr "    rcyay WORT …               Repos+AUR durchsuchen und Auswahl installieren\n"
+msgid ""
+"    rcyay WORD ...             search repos+AUR and install a selection\n"
+msgstr ""
+"    rcyay WORT …               Repos+AUR durchsuchen und Auswahl "
+"installieren\n"
 
 #: src/rcyay/extra.c:302
-#, c-format
-msgid "    rcyay -S PACKAGE ...       repo package or AUR package (built with dependencies)\n"
-msgstr "    rcyay -S PAKET …           Repo- oder AUR-Paket (mit Abhängigkeiten bauen)\n"
+msgid ""
+"    rcyay -S PACKAGE ...       repo package or AUR package (built with "
+"dependencies)\n"
+msgstr ""
+"    rcyay -S PAKET …           Repo- oder AUR-Paket (mit Abhängigkeiten "
+"bauen)\n"
 
 #: src/rcyay/extra.c:303
-#, c-format
-msgid "    rcyay -Ss/-Si WORD         also search the AUR / show AUR info (aur/...)\n"
-msgstr "    rcyay -Ss/-Si WORT         auch im AUR suchen bzw. AUR-Infos (aur/…)\n"
+msgid ""
+"    rcyay -Ss/-Si WORD         also search the AUR / show AUR info "
+"(aur/...)\n"
+msgstr ""
+"    rcyay -Ss/-Si WORT         auch im AUR suchen bzw. AUR-Infos (aur/…)\n"
 
 #: src/rcyay/extra.c:304
-#, c-format
 msgid "    rcyay -Syu | -Sua          upgrade repos+AUR | AUR only\n"
 msgstr "    rcyay -Syu | -Sua          Repos+AUR aktualisieren | nur AUR\n"
 
 #: src/rcyay/extra.c:305
-#, c-format
 msgid "    rcyay -G PKG | -Gp PKG     download build files | print PKGBUILD\n"
 msgstr "    rcyay -G PAKET | -Gp PAKET Bauordner holen | PKGBUILD anzeigen\n"
 
 #: src/rcyay/extra.c:306
-#, c-format
 msgid "    rcyay -Yc                  remove unneeded dependencies\n"
 msgstr "    rcyay -Yc                  unnötige Abhängigkeiten entfernen\n"
 
 #: src/rcyay/extra.c:307
-#, c-format
-msgid "    rcyay -Ps                  package statistics\n\n"
-msgstr "    rcyay -Ps                  Paketstatistik\n\n"
+msgid "    rcyay -Ps                  package statistics\n"
+msgstr "    rcyay -Ps                  Paketstatistik\n"
 
 #: src/rcyay/extra.c:308
-#, c-format
+msgid ""
+"    rcyay -Pw                  Arch news since the last upgrade (-Syu shows "
+"them too)\n"
+"\n"
+msgstr "    rcyay -Pw                  Arch-News seit dem letzten Upgrade (auch bei -Syu)\n\n"
+
+#: src/rcyay/extra.c:309
 msgid "rcyay options:\n"
 msgstr "rcyay-Optionen:\n"
 
-#: src/rcyay/extra.c:309
-#, c-format
+#: src/rcyay/extra.c:310
 msgid "    -a, --aur      AUR only         --repo          repositories only\n"
 msgstr "    -a, --aur      nur AUR          --repo          nur Repos\n"
 
-#: src/rcyay/extra.c:310
-#, c-format
-msgid "    --devel        rebuild VCS packages (-git ...) when pkgver() is newer\n"
-msgstr "    --devel        VCS-Pakete (-git …) neu bauen, wenn pkgver() neuer ist\n"
-
 #: src/rcyay/extra.c:311
-#, c-format
-msgid "    --removemake / --noremovemake  remove make dependencies afterwards (default: yes)\n"
-msgstr "    --removemake / --noremovemake  Bauabhängigkeiten danach entfernen (Standard: ja)\n"
+msgid ""
+"    --devel        rebuild VCS packages (-git ...) when pkgver() is newer\n"
+msgstr ""
+"    --devel        VCS-Pakete (-git …) neu bauen, wenn pkgver() neuer ist\n"
 
 #: src/rcyay/extra.c:312
-#, c-format
-msgid "    --nodiff       do not show PKGBUILD/diff      --nocheck  skip check()\n"
-msgstr "    --nodiff       PKGBUILD/Diff nicht zeigen     --nocheck  check() überspringen\n"
+msgid ""
+"    --removemake / --noremovemake  remove make dependencies afterwards "
+"(default: yes)\n"
+msgstr ""
+"    --removemake / --noremovemake  Bauabhängigkeiten danach entfernen "
+"(Standard: ja)\n"
+
+#: src/rcyay/extra.c:313
+msgid ""
+"    --nodiff       do not show PKGBUILD/diff      --nocheck  skip check()\n"
+msgstr ""
+"    --nodiff       PKGBUILD/Diff nicht zeigen     --nocheck  check() "
+"überspringen\n"
 
 #: src/rcyay/extra.c:314
+msgid ""
+"    --pgpfetch / --nopgpfetch  import missing validpgpkeys with gpg "
+"(default: yes)\n"
+msgstr ""
+"    --pgpfetch / --nopgpfetch  fehlende validpgpkeys mit gpg importieren "
+"(Standard: ja)\n"
+
+#: src/rcyay/extra.c:315
+msgid ""
+"    --force-musl   build -bin/binary-source packages on musl anyway (not nur-"
+"glibc.txt)\n"
+msgstr ""
+"    --force-musl   -bin/Binär-Quellen auf musl trotzdem bauen (nicht nur-"
+"glibc.txt)\n"
+
+#: src/rcyay/extra.c:316
+msgid ""
+"    --provides list|apply  show VirtualProvides / update the package usrside-"
+"provides\n"
+msgstr ""
+"    --provides list|apply  VirtualProvides zeigen / Paket usrside-provides "
+"anpassen\n"
+
+#: src/rcyay/extra.c:317
+msgid ""
+"    --kernel check|update|rebuild|status  kernel usrkrnl (-Syu updates it, "
+"see KernelUpdate)\n"
+msgstr "    --kernel check|update|rebuild|status  Kernel usrkrnl (-Syu aktualisiert ihn, siehe KernelUpdate)\n"
+
+#: src/rcyay/extra.c:318
+msgid ""
+"\n"
+"services (rcyay-dienste, for busybox/runit/s6):\n"
+msgstr ""
+"\n"
+"Dienste (rcyay-dienste, für busybox/runit/s6):\n"
+
+#: src/rcyay/extra.c:319
+msgid ""
+"    --services update|remove [UNIT...]  translate systemd units (hook; stdin "
+"if none)\n"
+msgstr ""
+"    --services update|remove [UNIT...]  systemd-Units übersetzen (Hook; ohne "
+"Angabe stdin)\n"
+
+#: src/rcyay/extra.c:320
+msgid ""
+"    --services list|apply               show services / re-enable all in the "
+"init\n"
+msgstr ""
+"    --services list|apply               Dienste zeigen / alle im Init neu "
+"einschalten\n"
+
+#: src/rcyay/extra.c:321
+msgid ""
+"    --enable / --disable NAME...        switch services on/off for every "
+"init\n"
+msgstr ""
+"    --enable / --disable NAME...        Dienste für jedes Init ein-/"
+"ausschalten\n"
+
+#: src/rcyay/extra.c:322
+msgid ""
+"    --init systemd|busybox|runit|s6     switch init, regenerate all "
+"services\n"
+msgstr ""
+"    --init systemd|busybox|runit|s6     Init umschalten, alle Dienste neu "
+"erzeugen\n"
+
+#: src/rcyay/extra.c:324
 #, c-format
-msgid "    --aururl URL   --builddir DIR   --rcyayconf FILE (default %s)\n\n"
-msgstr "    --aururl URL   --builddir DIR   --rcyayconf DATEI (Standard %s)\n\n"
+msgid ""
+"    --aururl URL   --builddir DIR   --rcyayconf FILE (default %s)\n"
+"\n"
+msgstr ""
+"    --aururl URL   --builddir DIR   --rcyayconf DATEI (Standard %s)\n"
+"\n"
 
 #: src/rcyay/rconf.c:71
 #, c-format
@@ -579,133 +782,137 @@ msgstr "%s:%d: unbekannter Abschnitt [%s]\n"
 msgid "%s:%d: %s without a value\n"
 msgstr "%s:%d: %s ohne Wert\n"
 
-#: src/rcyay/rconf.c:100
+#: src/rcyay/rconf.c:104 src/rcyay/rconf.c:108 src/rcyay/rconf.c:114
+#: src/rcyay/rconf.c:118
 #, c-format
 msgid "%s:%d: %s: expected yes or no\n"
 msgstr "%s:%d: %s: yes oder no erwartet\n"
 
-#: src/rcyay/rconf.c:103
+#: src/rcyay/rconf.c:121
 #, c-format
 msgid "%s:%d: unknown setting %s\n"
 msgstr "%s:%d: unbekannte Einstellung %s\n"
 
-#: src/rcyay/rconf.c:122
+#: src/rcyay/rconf.c:144
 #, c-format
 msgid "cannot read configuration %s: %s\n"
 msgstr "Konfiguration %s nicht lesbar: %s\n"
 
 #: src/rcyay/rcyay.c:63
 #, c-format
-msgid "Copyright (C) 2026 rcyay developers; pacman (C) 2006-2024 Pacman Development Team\n"
-msgstr "Copyright (C) 2026 rcyay-Entwickler; pacman (C) 2006-2024 Pacman Development Team\n"
+msgid ""
+"Copyright (C) 2026 rcyay developers; pacman (C) 2006-2024 Pacman Development "
+"Team\n"
+msgstr ""
+"Copyright (C) 2026 rcyay-Entwickler; pacman (C) 2006-2024 Pacman Development "
+"Team\n"
 
 #: src/rcyay/rcyay.c:64
 #, c-format
-msgid "Free software under the GNU General Public License, version 2 or later.\n"
-msgstr "Freie Software unter der GNU General Public License, Version 2 oder später.\n"
+msgid ""
+"Free software under the GNU General Public License, version 2 or later.\n"
+msgstr ""
+"Freie Software unter der GNU General Public License, Version 2 oder später.\n"
 
-#: src/rcyay/rcyay.c:145
-#, c-format
+#: src/rcyay/rcyay.c:184
 msgid "-Y: only -Yc (remove unneeded dependencies) is supported\n"
 msgstr "-Y: nur -Yc (unnötige Abhängigkeiten entfernen) wird unterstützt\n"
 
-#: src/rcyay/rcyay.c:153
-#, c-format
-msgid "-P: only -Ps (statistics) is supported\n"
-msgstr "-P: nur -Ps (Statistik) wird unterstützt\n"
+#: src/rcyay/rcyay.c:194
+msgid "-P: only -Ps (statistics) and -Pw (Arch news) are supported\n"
+msgstr "-P: nur -Ps (Statistik) und -Pw (Arch-News) werden unterstützt\n"
 
-#: src/rcyay/run.c:258
+#: src/rcyay/run.c:295
 #, c-format
 msgid "rcyay: switching user failed: %s\n"
 msgstr "rcyay: Nutzerwechsel fehlgeschlagen: %s\n"
 
-#: src/rcyay/run.c:336
+#: src/rcyay/run.c:373
 #, c-format
 msgid "this step needs root privileges, but %s is missing\n"
 msgstr "Für diesen Schritt sind Root-Rechte nötig, aber %s fehlt.\n"
 
-#: src/rcyay/run.c:384
+#: src/rcyay/run.c:421
 #, c-format
 msgid "Creating build user %s (makepkg never runs as root)\n"
 msgstr "Lege den Bau-Nutzer %s an (makepkg läuft nie als root)\n"
 
-#: src/rcyay/run.c:394
+#: src/rcyay/run.c:431
 #, c-format
 msgid "neither useradd nor adduser found - build user %s is missing\n"
 msgstr "Weder useradd noch adduser gefunden – Bau-Nutzer %s fehlt.\n"
 
-#: src/rcyay/run.c:398
+#: src/rcyay/run.c:435
 #, c-format
 msgid "could not create build user %s\n"
 msgstr "Bau-Nutzer %s konnte nicht angelegt werden.\n"
 
-#: src/rcyay/run.c:403
+#: src/rcyay/run.c:440
 #, c-format
 msgid "build user %s is missing after creating it\n"
 msgstr "Bau-Nutzer %s fehlt nach dem Anlegen.\n"
 
-#: src/rcyay/run.c:408
+#: src/rcyay/run.c:445
 #, c-format
 msgid "build user %s has UID 0 - makepkg must not run as root\n"
 msgstr "Bau-Nutzer %s hat UID 0 – makepkg darf nicht als root laufen.\n"
 
-#: lib/libaur/resolve.c:144
+#: lib/libaur/resolve.c:145
 #, c-format
 msgid "%s: cannot read .SRCINFO: %s"
 msgstr "%s: .SRCINFO nicht lesbar: %s"
 
-#: lib/libaur/resolve.c:145
-#, c-format
+#: lib/libaur/resolve.c:146
 msgid "unknown error"
 msgstr "unbekannter Fehler"
 
-#: lib/libaur/resolve.c:162
+#: lib/libaur/resolve.c:176
 #, c-format
 msgid "%s: package %s missing in .SRCINFO"
 msgstr "%s: Paket %s fehlt in .SRCINFO"
 
-#: lib/libaur/resolve.c:167
+#: lib/libaur/resolve.c:196
 #, c-format
 msgid "%s: not available for architecture %s"
 msgstr "%s: für die Architektur %s nicht verfügbar"
 
-#: lib/libaur/resolve.c:305
+#: lib/libaur/resolve.c:202
+#, c-format
+msgid "%s: only for glibc - %s"
+msgstr "%s: nur für glibc – %s"
+
+#: lib/libaur/resolve.c:342
 #, c-format
 msgid "dependency not found: %s (required by %s)"
 msgstr "Abhängigkeit nicht gefunden: %s (benötigt von %s)"
 
-#: lib/libaur/resolve.c:384
-#, c-format
+#. Zyklus: Pfad ab b ausgeben
+#: lib/libaur/resolve.c:421
 msgid "dependency cycle:"
 msgstr "Abhängigkeitszyklus:"
 
-#: lib/libaur/resolve.c:442
+#: lib/libaur/resolve.c:483
 #, c-format
 msgid "target not found in AUR: %s"
 msgstr "Ziel nicht im AUR gefunden: %s"
 
 #: lib/libaur/rpc.c:156
-#, c-format
 msgid "invalid JSON from AUR: "
 msgstr "ungültiges JSON vom AUR: "
 
 #: lib/libaur/rpc.c:161
-#, c-format
 msgid "invalid AUR response: "
 msgstr "ungültige AUR-Antwort: "
 
 #: lib/libaur/rpc.c:161
-#, c-format
 msgid "no type"
 msgstr "kein Typ"
 
 #: lib/libaur/rpc.c:164
-#, c-format
 msgid "AUR: "
 msgstr "AUR: "
 
 #: lib/libaur/rpc.c:272
-#, c-format
 msgid "curl initialisation failed"
 msgstr "curl-Initialisierung fehlgeschlagen"
 
@@ -715,375 +922,279 @@ msgid "%s: HTTP %ld"
 msgstr "%s: HTTP %ld"
 
 #: lib/libaur/rpc.c:388
-#, c-format
 msgid "invalid AUR response"
 msgstr "ungültige AUR-Antwort"
 
-#: lib/libaur/rpc.c:602
+#: lib/libaur/rpc.c:603
 #, c-format
 msgid "%s: unsafe path %s"
 msgstr "%s: unsicherer Pfad %s"
 
-#: lib/libaur/rpc.c:622
+#: lib/libaur/rpc.c:623
 #, c-format
 msgid "%s: unsafe hardlink %s"
 msgstr "%s: unsicherer harter Link %s"
 
-#: lib/libaur/srcinfo.c:103
+#: lib/libaur/rpc.c:666
+#, c-format
+msgid "%s: archive is empty"
+msgstr "%s: Archiv ist leer"
+
+#: lib/libaur/srcinfo.c:106
 #, c-format
 msgid "SRCINFO line %d: %s%s%s"
 msgstr "SRCINFO Zeile %d: %s%s%s"
 
-#: lib/libaur/srcinfo.c:169
-#, c-format
+#: lib/libaur/srcinfo.c:172
 msgid "no input"
 msgstr "keine Eingabe"
 
-#: lib/libaur/srcinfo.c:194
-#, c-format
+#: lib/libaur/srcinfo.c:197
 msgid "missing '='"
 msgstr "'=' fehlt"
 
-#: lib/libaur/srcinfo.c:201
-#, c-format
+#: lib/libaur/srcinfo.c:204
 msgid "empty key"
 msgstr "leerer Schlüssel"
 
-#: lib/libaur/srcinfo.c:207
-#, c-format
+#: lib/libaur/srcinfo.c:210
 msgid "unexpected pkgbase"
 msgstr "unerwartetes pkgbase"
 
-#: lib/libaur/srcinfo.c:213
-#, c-format
+#: lib/libaur/srcinfo.c:216
 msgid "pkgname before pkgbase"
 msgstr "pkgname vor pkgbase"
 
-#: lib/libaur/srcinfo.c:217
-#, c-format
+#: lib/libaur/srcinfo.c:220
 msgid "invalid or duplicate pkgname"
 msgstr "ungültiger oder doppelter pkgname"
 
-#: lib/libaur/srcinfo.c:227
-#, c-format
+#: lib/libaur/srcinfo.c:230
 msgid "field before pkgbase"
 msgstr "Feld vor pkgbase"
 
-#: lib/libaur/srcinfo.c:249
-#, c-format
+#: lib/libaur/srcinfo.c:252
 msgid "no pkgbase"
 msgstr "kein pkgbase"
 
-#: lib/libaur/srcinfo.c:253
-#, c-format
+#: lib/libaur/srcinfo.c:256
 msgid "no pkgname"
 msgstr "kein pkgname"
 
-#: lib/libaur/srcinfo.c:257
-#, c-format
+#: lib/libaur/srcinfo.c:260
 msgid "missing pkgver or pkgrel"
 msgstr "pkgver oder pkgrel fehlt"
 
-#: src/rcyay/build.c
-#, c-format
-msgid "%s: ignoring invalid validpgpkeys entry '%s'\n"
-msgstr "%s: ungültiger validpgpkeys-Eintrag „%s“ wird ignoriert\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "gpg not found - cannot check validpgpkeys\n"
-msgstr "gpg nicht gefunden – validpgpkeys kann nicht geprüft werden\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "PGP keys need importing:\n"
-msgstr "PGP-Schlüssel müssen importiert werden:\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid " -> %.*s, required by: %s\n"
-msgstr " -> %.*s, benötigt von: %s\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "PGPFetch is off - makepkg will fail if the signatures cannot be verified\n"
-msgstr "PGPFetch ist aus – makepkg scheitert, wenn die Signaturen nicht geprüft werden können\n"
-
-#: src/rcyay/build.c
-msgid "Import?"
-msgstr "Importieren?"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "keys not imported - makepkg will fail if the signatures cannot be verified\n"
-msgstr "Schlüssel nicht importiert – makepkg scheitert, wenn die Signaturen nicht geprüft werden können\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "Importing keys with gpg...\n"
-msgstr "Importiere Schlüssel mit gpg...\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "problem importing keys\n"
-msgstr "Problem beim Importieren der Schlüssel\n"
-
-#: src/rcyay/extra.c
-msgid "    --pgpfetch / --nopgpfetch  import missing validpgpkeys with gpg (default: yes)\n"
-msgstr "    --pgpfetch / --nopgpfetch  fehlende validpgpkeys mit gpg importieren (Standard: ja)\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "%s: cannot determine the new version: %s\n"
-msgstr "%s: neue Version nicht bestimmbar: %s\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "build failed - dependencies installed for it remain (remove with rcyay -Yc):\n"
-msgstr "Bau gescheitert – dafür installierte Abhängigkeiten bleiben (entfernen mit rcyay -Yc):\n"
-
-#: lib/libaur/resolve.c
-#, c-format
-msgid "%s: only for glibc - %s"
-msgstr "%s: nur für glibc – %s"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "%s: arch=() does not list %s - building from source anyway (untested on musl)\n"
-msgstr "%s: arch=() nennt %s nicht – wird trotzdem aus Quellen gebaut (ungetestet auf musl)\n"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "listed in nur-glibc.txt (%s)"
-msgstr "steht in nur-glibc.txt (%s)"
-
-#: src/rcyay/build.c
-msgid "listed in nur-glibc.txt"
-msgstr "steht in nur-glibc.txt"
-
-#: src/rcyay/build.c
-msgid "prebuilt binary package (use --force-musl to try anyway)"
-msgstr "fertiges Binärpaket (mit --force-musl trotzdem versuchen)"
-
-#: src/rcyay/build.c
-#, c-format
-msgid "source %s is a prebuilt binary (use --force-musl to try anyway)"
-msgstr "Quelle %s ist ein fertiges Binärpaket (mit --force-musl trotzdem versuchen)"
-
-#: src/rcyay/extra.c
-msgid "    --force-musl   build -bin/binary-source packages on musl anyway (not nur-glibc.txt)\n"
-msgstr "    --force-musl   -bin/Binär-Quellen auf musl trotzdem bauen (nicht nur-glibc.txt)\n"
-
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:512
 #, c-format
 msgid "%s: no service for %s - not enabled in the init\n"
 msgstr "%s: kein Dienst für %s – im Init nicht eingeschaltet\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:518
 #, c-format
 msgid "%s: %s is missing - oneshot service %s is not run at boot\n"
 msgstr "%s: %s fehlt – Einmal-Dienst %s läuft beim Start nicht\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:543
 #, c-format
 msgid "%s: %s exists and is not a link - left alone\n"
 msgstr "%s: %s existiert und ist kein Link – bleibt unverändert\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:560
+#, c-format
+msgid ""
+"%s: %s is missing (s6-linux-init not set up) - only enabled for this boot\n"
+msgstr ""
+"%s: %s fehlt (s6-linux-init nicht eingerichtet) – nur für diesen Start "
+"eingeschaltet\n"
+
+#: src/rcyay/dienste.c:714
 #, c-format
 msgid "%s: provided by a package in %s/%s\n"
 msgstr "%s: von einem Paket geliefert in %s/%s\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:737
 #, c-format
 msgid "%s: own service from %s\n"
 msgstr "%s: eigener Dienst aus %s\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:752
+#, c-format
+msgid "%s: %s\n"
+msgstr "%s: %s\n"
+
+#: src/rcyay/dienste.c:772
 #, c-format
 msgid "%s: translated for %s (%s)\n"
 msgstr "%s: übersetzt für %s (%s)\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:773
 msgid "oneshot"
 msgstr "einmalig"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:773
 msgid "supervised"
 msgstr "überwacht"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:825
 #, c-format
 msgid "invalid service name '%s'\n"
 msgstr "ungültiger Dienstname „%s“\n"
 
-#: src/rcyay/dienste.c
+#. Nutzer-Units (pipewire …) gehören in die Sitzung, nicht ins Init
+#: src/rcyay/dienste.c:842
+#, c-format
+msgid ""
+" -> %s: user unit - start it from your session (e.g. niri spawn-at-startup), "
+"not translated\n"
+msgstr ""
+" -> %s: Nutzer-Unit – in der Sitzung starten (z. B. niri spawn-at-startup), "
+"nicht übersetzt\n"
+
+#: src/rcyay/dienste.c:859
 msgid "this operation needs root privileges\n"
 msgstr "dieser Vorgang braucht Root-Rechte\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:870
 #, c-format
 msgid "Init is %s - systemd units are used directly\n"
 msgstr "Init ist %s – systemd-Units gelten direkt\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:931
 #, c-format
 msgid "%s: no service to enable\n"
 msgstr "%s: kein Dienst zum Einschalten\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:950
 #, c-format
 msgid "Init is %s - use systemctl; recorded for other inits only\n"
 msgstr "Init ist %s – systemctl benutzen; nur für andere Inits vermerkt\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1014
 msgid "SERVICE"
 msgstr "DIENST"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1014
 msgid "ON"
 msgstr "AN"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1014
 msgid "SOURCE"
 msgstr "HERKUNFT"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1020
 msgid "package (/etc/sv)"
 msgstr "Paket (/etc/sv)"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1021
 msgid "overlay"
 msgstr "Overlay"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1022
 msgid "translated, oneshot"
 msgstr "übersetzt, einmalig"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1022
 msgid "translated"
 msgstr "übersetzt"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1023
 msgid "not translated"
 msgstr "nicht übersetzt"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1024
 msgid "yes"
 msgstr "ja"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1088
 #, c-format
 msgid "invalid init '%s' (systemd, busybox, runit, s6)\n"
 msgstr "ungültiges Init „%s“ (systemd, busybox, runit, s6)\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1109
 #, c-format
 msgid "Init is now %s\n"
 msgstr "Init ist jetzt %s\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1136
 #, c-format
 msgid "rcyay.conf: invalid Init = %s (systemd, busybox, runit, s6)\n"
 msgstr "rcyay.conf: ungültiges Init = %s (systemd, busybox, runit, s6)\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1157
 msgid "--init needs exactly one of: systemd, busybox, runit, s6\n"
 msgstr "--init braucht genau eins von: systemd, busybox, runit, s6\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1179
 msgid "no service given\n"
 msgstr "kein Dienst angegeben\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/dienste.c:1187
 #, c-format
 msgid "unknown --services command '%s' (update, remove, list, apply)\n"
 msgstr "unbekannter --services-Befehl „%s“ (update, remove, list, apply)\n"
 
-#: src/rcyay/dienste.c
+#: src/rcyay/vprov.c:80
 #, c-format
-msgid "%s: %s is missing (s6-linux-init not set up) - only enabled for this boot\n"
-msgstr "%s: %s fehlt (s6-linux-init nicht eingerichtet) – nur für diesen Start eingeschaltet\n"
+msgid ""
+"%s:%d: VirtualProvides: invalid entry '%s' (expected NAME or NAME=VERSION)\n"
+msgstr ""
+"%s:%d: VirtualProvides: ungültiger Eintrag „%s“ (erwartet NAME oder "
+"NAME=VERSION)\n"
 
-#: src/rcyay/dienste.c
-#, c-format
-msgid " -> %s: user unit - start it from your session (e.g. niri spawn-at-startup), not translated\n"
-msgstr " -> %s: Nutzer-Unit – in der Sitzung starten (z. B. niri spawn-at-startup), nicht übersetzt\n"
-
-#: src/rcyay/dienste.c
-msgid "\nservices (rcyay-dienste, for busybox/runit/s6):\n"
-msgstr "\nDienste (rcyay-dienste, für busybox/runit/s6):\n"
-
-#: src/rcyay/dienste.c
-msgid "    --services update|remove [UNIT...]  translate systemd units (hook; stdin if none)\n"
-msgstr "    --services update|remove [UNIT...]  systemd-Units übersetzen (Hook; ohne Angabe stdin)\n"
-
-#: src/rcyay/dienste.c
-msgid "    --services list|apply               show services / re-enable all in the init\n"
-msgstr "    --services list|apply               Dienste zeigen / alle im Init neu einschalten\n"
-
-#: src/rcyay/dienste.c
-msgid "    --enable / --disable NAME...        switch services on/off for every init\n"
-msgstr "    --enable / --disable NAME...        Dienste für jedes Init ein-/ausschalten\n"
-
-#: src/rcyay/dienste.c
-msgid "    --init systemd|busybox|runit|s6     switch init, regenerate all services\n"
-msgstr "    --init systemd|busybox|runit|s6     Init umschalten, alle Dienste neu erzeugen\n"
-
-#: src/rcyay/extra.c
-msgid "    --provides list|apply  show VirtualProvides / update the package usrside-provides\n"
-msgstr "    --provides list|apply  VirtualProvides zeigen / Paket usrside-provides anpassen\n"
-
-#: src/rcyay/vprov.c
-#, c-format
-msgid "%s:%d: VirtualProvides: invalid entry '%s' (expected NAME or NAME=VERSION)\n"
-msgstr "%s:%d: VirtualProvides: ungültiger Eintrag „%s“ (erwartet NAME oder NAME=VERSION)\n"
-
-#: src/rcyay/vprov.c
+#. Liste leer: Metapaket entfernen – pacman verweigert das, solange
+#. * installierte Pakete die Einträge brauchen
+#: src/rcyay/vprov.c:305
 #, c-format
 msgid "VirtualProvides is empty - removing %s...\n"
 msgstr "VirtualProvides ist leer – entferne %s …\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:307
 #, c-format
 msgid "%s stays installed: installed packages still need what it provides\n"
-msgstr "%s bleibt installiert: installierte Pakete brauchen noch, was es bereitstellt\n"
+msgstr ""
+"%s bleibt installiert: installierte Pakete brauchen noch, was es "
+"bereitstellt\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:316
 #, c-format
 msgid "cannot create %s: %s\n"
 msgstr "kann %s nicht anlegen: %s\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:320
 #, c-format
 msgid "cannot create the package %s\n"
 msgstr "kann das Paket %s nicht erzeugen\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:323
 #, c-format
 msgid "VirtualProvides changed - installing %s %s...\n"
 msgstr "VirtualProvides geändert – installiere %s %s …\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:325
 #, c-format
 msgid "failed to install %s (VirtualProvides)\n"
 msgstr "konnte %s nicht installieren (VirtualProvides)\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:347
 #, c-format
 msgid "--provides: unknown command '%s' (list, apply)\n"
 msgstr "--provides: unbekannter Befehl „%s“ (list, apply)\n"
 
-#: src/rcyay/vprov.c
+#: src/rcyay/vprov.c:354
 #, c-format
 msgid "%s is not up to date - run rcyay --provides apply (as root)\n"
 msgstr "%s ist nicht aktuell – rcyay --provides apply (als root) ausführen\n"
 
-msgid "Build directory: %s\n"
-msgstr "Bauordner: %s\n"
+#: src/rcyay/news.c:114
+#, c-format
+msgid "could not fetch Arch news: %s\n"
+msgstr "Arch-News nicht abrufbar: %s\n"
 
-msgid "Remove ALL AUR build directories?"
-msgstr "ALLE AUR-Bauordner entfernen?"
+#: src/rcyay/news.c:135
+msgid "Arch news since your last upgrade - read before upgrading:\n"
+msgstr "Arch-News seit deinem letzten Upgrade – vor dem Upgrade lesen:\n"
 
-msgid "Remove AUR build files that are not needed?"
-msgstr "Nicht benötigte AUR-Baudateien entfernen?"
+#: src/rcyay/news.c:148
+msgid "no Arch news since your last upgrade\n"
+msgstr "keine Arch-News seit deinem letzten Upgrade\n"

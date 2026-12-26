@@ -88,6 +88,7 @@ static int conf_cb(const char *file, int line, const char *section,
 		return 0;
 	}
 	if(!strcmp(key, "AURURL")) set(&R.aururl, value);
+	else if(!strcmp(key, "NewsURL")) set(&R.newsurl, value);
 	else if(!strcmp(key, "RepoGitURL")) set(&R.repogiturl, value);
 	else if(!strcmp(key, "BuildDir")) set(&R.builddir, value);
 	else if(!strcmp(key, "BuildUser")) set(&R.builduser, value);
@@ -100,6 +101,10 @@ static int conf_cb(const char *file, int line, const char *section,
 	else if(!strcmp(key, "VirtualProvides")) rc_vprov_add(file, line, value);
 	else if(!strcmp(key, "PGPFetch")) {
 		if(parse_bool(value, &R.pgpfetch) != 0) {
+			rc_warn(_("%s:%d: %s: expected yes or no\n"), file, line, key);
+		}
+	} else if(!strcmp(key, "ArchNews")) {
+		if(parse_bool(value, &R.archnews) != 0) {
 			rc_warn(_("%s:%d: %s: expected yes or no\n"), file, line, key);
 		}
 	} else if(!strcmp(key, "KernelGit")) {
@@ -126,6 +131,7 @@ int rc_readconf(void)
 
 	R.pgpfetch = 1;
 	R.kernelupdate = 1;
+	R.archnews = 1;
 
 	if(!path) {
 		path = RCYAY_CONF;
@@ -153,6 +159,7 @@ int rc_readconf(void)
 	if(!R.aururl) R.aururl = strdup("https://aur.archlinux.org");
 	if(!R.repogiturl) R.repogiturl = strdup("https://gitlab.archlinux.org/archlinux/packaging/packages");
 	if(!R.kernelgit) R.kernelgit = strdup("https://github.com/Lord3n20/usrsideos.git");
+	if(!R.newsurl) R.newsurl = strdup("https://archlinux.org/feeds/news/");
 	if(!R.builduser) R.builduser = strdup("rcyay-bau");
 	if(!R.overlaydir) R.overlaydir = strdup("/usr/share/rcyay/overlay");
 	if(!R.sudo) R.sudo = strdup(rc_have_program("sudo") || !rc_have_program("doas") ? "sudo" : "doas");

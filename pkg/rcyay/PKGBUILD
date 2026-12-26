@@ -7,7 +7,7 @@
 #   cd pkg/rcyay && makepkg            (Quelle: ../.. bzw. RCYAY_SRC=PFAD)
 pkgname=rcyay
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc='pacman with AUR support (like yay), VirtualProvides and init-neutral services'
 arch=(x86_64 x86_64_musl)
 url='https://github.com/Lord3n20/usrsideos'

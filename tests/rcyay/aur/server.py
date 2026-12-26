@@ -26,6 +26,15 @@ def votes(srcinfo):
         return 7
 
 
+def mark(path, suffix, default):
+    """PKGS/BASE.maint (leer = verwaist) bzw. BASE.outofdate (Zeitstempel)."""
+    f = os.path.dirname(path) + "." + suffix
+    if not os.path.isfile(f):
+        return default
+    v = open(f).read().strip()
+    return int(v) if suffix == "outofdate" else v
+
+
 def parse_srcinfo(path):
     base, pkgs, cur = {}, [], None
     with open(path) as f:
@@ -55,7 +64,7 @@ def parse_srcinfo(path):
              "Description": p.get("pkgdesc", base.get("pkgdesc")), "URL": p.get("url", base.get("url")),
              "URLPath": "/cgit/aur.git/snapshot/%s.tar.gz" % base["pkgbase"],
              "NumVotes": votes(path), "Popularity": votes(path) / 100.0,
-             "OutOfDate": None, "Maintainer": "rcyay-test", "Submitter": "rcyay-test",
+             "OutOfDate": mark(path, "outofdate", None), "Maintainer": mark(path, "maint", "rcyay-test") or None, "Submitter": "rcyay-test",
              "FirstSubmitted": 1700000000, "LastModified": int(os.path.getmtime(path)),
              "ID": abs(hash(p["pkgname"])) % 100000, "PackageBaseID": abs(hash(base["pkgbase"])) % 100000}
         for k, rk in LISTS.items():
@@ -143,6 +152,11 @@ class H(BaseHTTPRequestHandler):
                     # Suchergebnisse enthalten (wie aurweb) keine Abhängigkeitslisten
                     res.append({k: v for k, v in p.items() if k not in LISTS.values()})
             return self.rpc("search", res)
+        if path == "/feeds/news/":
+            item = "<item><title>%s</title><link>https://example.invalid/%d</link><pubDate>%s</pubDate></item>"
+            feed = [item % ("rcyay Testnachricht &amp; Handeingriff \x1b[31m", 1, "Fri, 01 Jan 2100 12:00:00 +0000"),
+                    item % ("rcyay alte Nachricht", 2, "Sat, 01 Jan 2000 12:00:00 +0000")]
+            return self.send(200, "<rss><channel>%s</channel></rss>" % "".join(feed), "application/rss+xml")
         if path.startswith("/cgit/aur.git/snapshot/") and path.endswith(".tar.gz"):
             base = path[len("/cgit/aur.git/snapshot/"):-len(".tar.gz")]
             d = os.path.join(ARGS.pkgs, base)

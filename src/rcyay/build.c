@@ -326,9 +326,13 @@ static void review(job_t *j)
 		int r;
 		fputs(config->colstr.title, stdout);
 		printf(_("==> Changes in %s since the last build%s\n"), j->b->pkgbase, config->colstr.nocolor);
+		r = -1;
 		if(rc_have_program("git")) {
 			r = rc_run(argv_git, NULL, (uid_t)-1, (gid_t)-1, NULL, NULL);
-		} else {
+		}
+		/* git scheitert z. B. in einem Ordner mit kaputtem .git – nie ohne
+		 * Diff zum Bestätigen kommen */
+		if(r != 0 && r != 1) {
 			r = rc_run(argv_diff, NULL, (uid_t)-1, (gid_t)-1, NULL, NULL);
 		}
 		if(r == 0) {
@@ -667,6 +671,77 @@ static int pacman_do(alpm_list_t *pre, int with_trans, alpm_list_t *names)
 	return r;
 }
 
+/* ---------- AUR-Vertrauen: wer pflegt ein Paket? ---------- */
+
+/* Maintainer laut RPC, "" = verwaist, NULL = unbekannt */
+static const char *base_maintainer(aur_base_t *b)
+{
+	aur_pkg_t *p = rc_aur_info(b->pkgnames->data);
+	return p ? (p->maintainer ? p->maintainer : "") : NULL;
+}
+
+/* Maintainer beim letzten Bau: BuildDir/.maint/BASE. -1 = nie gebaut */
+static int read_maintainer(const char *pkgbase, char *buf, size_t len)
+{
+	char *p = path2(R.builddir, ".maint/", pkgbase);
+	FILE *f = p ? fopen(p, "r") : NULL;
+	free(p);
+	if(!f) {
+		return -1;
+	}
+	if(!fgets(buf, (int)len, f)) {
+		*buf = '\0';
+	}
+	buf[strcspn(buf, "\n")] = '\0';
+	fclose(f);
+	return 0;
+}
+
+static void write_maintainer(aur_base_t *b)
+{
+	const char *m = base_maintainer(b);
+	char *d = path2(R.builddir, ".maint", NULL), *p = path2(R.builddir, ".maint/", b->pkgbase);
+	if(m && d && p && rc_mkdir_p(d, 0755) == 0) {
+		FILE *f = fopen(p, "w");
+		if(f) {
+			fprintf(f, "%s\n", m);
+			fclose(f);
+		} else {
+			rc_warn("%s: %s\n", p, strerror(errno));
+		}
+	}
+	free(d);
+	free(p);
+}
+
+/* Warnt vor übernommenen und verwaisten Paketen. 1 = Maintainer hat seit dem
+ * letzten Bau gewechselt (so kam 2026 Schadcode ins AUR). */
+static int check_maintainers(aur_plan_t *plan)
+{
+	int changed = 0;
+	for(alpm_list_t *i = plan->bases; i; i = i->next) {
+		aur_base_t *b = i->data;
+		const char *now = base_maintainer(b);
+		char old[256];
+		if(!now) {
+			continue;
+		}
+		if(read_maintainer(b->pkgbase, old, sizeof(old)) == 0 && strcmp(old, now) != 0) {
+			changed = 1;
+			if(!*now) {
+				rc_warn(_("%s: orphaned since your last build (maintainer was %s) - anyone can adopt it\n"),
+						b->pkgbase, old);
+			} else {
+				rc_warn(_("%s: MAINTAINER CHANGED since your last build (%s -> %s) - check the PKGBUILD carefully\n"),
+						b->pkgbase, *old ? old : _("none"), now);
+			}
+		} else if(!*now) {
+			rc_warn(_("%s: orphaned AUR package (no maintainer)\n"), b->pkgbase);
+		}
+	}
+	return changed;
+}
+
 static void show_plan(aur_plan_t *plan)
 {
 	const colstr_t *c = &config->colstr;
@@ -688,6 +763,12 @@ static void show_plan(aur_plan_t *plan)
 				printf("%s%s", (char *)k->data, k->next ? " " : "");
 			}
 			printf(")");
+		}
+		{
+			const char *m = base_maintainer(b);
+			if(m) {
+				printf(" %s{%s}%s", c->meta, *m ? m : _("orphaned"), c->nocolor);
+			}
 		}
 		if(b->explicit == NULL) {
 			int allmake = 1;
@@ -879,7 +960,7 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 	alpm_list_t *all = NULL, *before = NULL, *installed_by_us = NULL, *explicit = NULL;
 	alpm_list_t *deps_by_us = NULL;  /* Laufzeit-Abh., die dieser Lauf installiert hat */
 	char *d1 = NULL, *d2 = NULL;
-	int ret = 1;
+	int ret = 1, trusted = 1;
 
 	/* Ziele prüfen */
 	if(rc_aur_prefetch(targets) != 0) {
@@ -966,7 +1047,9 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 	}
 
 	show_plan(plan);
-	if(!rc_confirm(1, _("Proceed with building?"))) {
+	/* mit --noconfirm nur warnen, sonst ist bei Wechsel "nein" die Vorgabe */
+	trusted = !check_maintainers(plan) || R.noconfirm;
+	if(!rc_confirm(trusted, _("Proceed with building?"))) {
 		ret = 1;
 		goto done;
 	}
@@ -975,7 +1058,7 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 		for(alpm_list_t *i = plan->bases; i; i = i->next) {
 			review(job_for(((aur_base_t *)i->data)->pkgbase));
 		}
-		if(!rc_confirm(1, _("PKGBUILDs reviewed - build and install?"))) {
+		if(!rc_confirm(trusted, _("PKGBUILDs reviewed - build and install?"))) {
 			ret = 1;
 			goto done;
 		}
@@ -1068,6 +1151,7 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 		if(rename(j->neu, j->snap) != 0) {
 			rc_warn("%s: %s\n", j->snap, strerror(errno));
 		}
+		write_maintainer(j->b);
 		/* src/, pkg/ und Quellen nicht liegen lassen; VCS-Klone für --devel behalten */
 		clean_base(j->dir, j->snap, files, 1);
 		FREELIST(files);
@@ -1204,6 +1288,10 @@ int rc_op_sync(void)
 		} else {
 			aur = alpm_list_add(aur, strdup(strncmp(t, "aur/", 4) == 0 ? t + 4 : t));
 		}
+	}
+
+	if(y && u && R.archnews && !R.aur_only) {
+		rc_news(1);
 	}
 
 	if(!R.aur_only && (repo || u)) {
