@@ -178,5 +178,6 @@ int rc_op_clean(void);
 int rc_op_stats(void);
 int rc_op_interactive(void);
 void rc_usage(void);
+void rc_usage_short(void);
 
 #endif

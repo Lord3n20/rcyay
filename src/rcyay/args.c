@@ -205,7 +205,7 @@ static int parse_long(int argc, char *argv[], int i)
 			if(is_op(c)) {
 				if(set_op(c) != 0) return -1;
 			} else if(c == 'h') {
-				R.help = 1;
+				R.help++;
 			} else {
 				R.cnt[(unsigned char)c]++;
 			}
@@ -269,7 +269,7 @@ static int parse_short(int argc, char *argv[], int i)
 			continue;
 		}
 		if(c == 'h') {
-			R.help = 1;
+			R.help++;
 		} else if(is_op(c)) {
 			if(set_op(c) != 0) {
 				return -1;

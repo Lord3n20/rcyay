@@ -1141,3 +1141,50 @@ msgstr ""
 #: src/rcyay/news.c:148
 msgid "no Arch news since your last upgrade\n"
 msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay                  upgrade everything (repos and AUR)\n"
+msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay WORD             search and install\n"
+msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay -R/-Rns PACKAGE  remove (-Rns: with unused dependencies)\n"
+msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay -Qs WORD         search installed packages\n"
+msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay -Si PACKAGE      package details\n"
+msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay -Yc              clean up unneeded dependencies\n"
+msgstr ""
+
+#: src/rcyay/extra.c
+msgid "    rcyay -hh              all options\n"
+msgstr ""
+
+#: src/rcyay/build.c
+#, c-format
+msgid "Unneeded packages: %d (remove with: rcyay -Yc)\n"
+msgstr ""
+
+#: src/rcyay/build.c
+#, c-format
+msgid "New configuration files (.pacnew) to merge: %d\n"
+msgstr ""
+
+#: src/rcyay/build.c
+msgid "The running kernel was replaced - reboot when convenient.\n"
+msgstr ""
+
+#: src/rcyay/build.c
+#, c-format
+msgid "search: rcyay %s\n"
+msgstr ""

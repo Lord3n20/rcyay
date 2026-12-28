@@ -19,6 +19,7 @@
 #include <ftw.h>
 #include <fnmatch.h>
 #include <sys/stat.h>
+#include <sys/utsname.h>
 
 #include "config.h"
 #include "conf.h"
@@ -1043,13 +1044,19 @@ int rc_aur_install(alpm_list_t *targets, alpm_list_t *upgrades, alpm_list_t *dev
 		for(alpm_list_t *i = plan->errors; i; i = i->next) {
 			rc_err("%s\n", (char *)i->data);
 		}
+		for(alpm_list_t *i = targets; i; i = i->next) {
+			if(!rc_repo_find(i->data) && !rc_aur_info(i->data)) {
+				fprintf(stderr, _("search: rcyay %s\n"), (char *)i->data);
+			}
+		}
 		goto done;
 	}
 
 	show_plan(plan);
 	/* mit --noconfirm nur warnen, sonst ist bei Wechsel "nein" die Vorgabe */
 	trusted = !check_maintainers(plan) || R.noconfirm;
-	if(!rc_confirm(trusted, _("Proceed with building?"))) {
+	/* nur eine Frage: wird gleich geprüft, entfällt die erste (außer bei Maintainer-Warnung) */
+	if((R.noconfirm || R.nodiff || !trusted) && !rc_confirm(trusted, _("Proceed with building?"))) {
 		ret = 1;
 		goto done;
 	}
@@ -1239,6 +1246,53 @@ static void kernel_after_upgrade(void)
 	}
 }
 
+/* nach -Syu: je eine Zeile, aber nur wenn es etwas zu tun gibt */
+static void upgrade_hints(void)
+{
+	alpm_list_t *pkgs;
+	const char *root;
+	int orphans = 0, pacnew = 0;
+	struct utsname un;
+	char path[4096];
+
+	if(rc_alpm_reload() != 0) {
+		return;
+	}
+	root = alpm_option_get_root(R.handle);
+	pkgs = alpm_db_get_pkgcache(alpm_get_localdb(R.handle));
+	for(alpm_list_t *i = pkgs; i; i = i->next) {
+		alpm_pkg_t *p = i->data;
+		if(alpm_pkg_get_reason(p) == ALPM_PKG_REASON_DEPEND) {
+			alpm_list_t *req = alpm_pkg_compute_requiredby(p);
+			alpm_list_t *opt = alpm_pkg_compute_optionalfor(p);
+			if(!req && !opt) {
+				orphans++;
+			}
+			FREELIST(req);
+			FREELIST(opt);
+		}
+		for(alpm_list_t *k = alpm_pkg_get_backup(p); k; k = k->next) {
+			const alpm_backup_t *b = k->data;
+			snprintf(path, sizeof(path), "%s%s.pacnew", root, b->name);
+			if(access(path, F_OK) == 0) {
+				pacnew++;
+			}
+		}
+	}
+	if(orphans) {
+		printf(_("Unneeded packages: %d (remove with: rcyay -Yc)\n"), orphans);
+	}
+	if(pacnew) {
+		printf(_("New configuration files (.pacnew) to merge: %d\n"), pacnew);
+	}
+	if(strcmp(root, "/") == 0 && uname(&un) == 0) {
+		snprintf(path, sizeof(path), "/usr/lib/modules/%s", un.release);
+		if(access(path, F_OK) != 0) {
+			fputs(_("The running kernel was replaced - reboot when convenient.\n"), stdout);
+		}
+	}
+}
+
 int rc_op_sync(void)
 {
 	alpm_list_t *repo = NULL, *aur = NULL, *ups = NULL, *devel = NULL;
@@ -1318,6 +1372,9 @@ int rc_op_sync(void)
 	}
 	if(u && y && ret == 0) {
 		kernel_after_upgrade();
+	}
+	if(u && y && ret == 0) {
+		upgrade_hints();
 	}
 out:
 	alpm_list_free(repo);

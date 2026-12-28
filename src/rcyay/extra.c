@@ -293,6 +293,17 @@ out:
 	return ret;
 }
 
+void rc_usage_short(void)
+{
+	fputs(_("    rcyay                  upgrade everything (repos and AUR)\n"), stdout);
+	fputs(_("    rcyay WORD             search and install\n"), stdout);
+	fputs(_("    rcyay -R/-Rns PACKAGE  remove (-Rns: with unused dependencies)\n"), stdout);
+	fputs(_("    rcyay -Qs WORD         search installed packages\n"), stdout);
+	fputs(_("    rcyay -Si PACKAGE      package details\n"), stdout);
+	fputs(_("    rcyay -Yc              clean up unneeded dependencies\n"), stdout);
+	fputs(_("    rcyay -hh              all options\n"), stdout);
+}
+
 void rc_usage(void)
 {
 	printf(_("rcyay v%s - pacman with AUR support (UsrsideOS)\n\n"), RCYAY_VERSION);

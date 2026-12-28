@@ -1198,3 +1198,50 @@ msgstr "Arch-News seit deinem letzten Upgrade – vor dem Upgrade lesen:\n"
 #: src/rcyay/news.c:148
 msgid "no Arch news since your last upgrade\n"
 msgstr "keine Arch-News seit deinem letzten Upgrade\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay                  upgrade everything (repos and AUR)\n"
+msgstr "    rcyay                  alles aktualisieren (Repos und AUR)\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay WORD             search and install\n"
+msgstr "    rcyay WORT             suchen und installieren\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay -R/-Rns PACKAGE  remove (-Rns: with unused dependencies)\n"
+msgstr "    rcyay -R/-Rns PAKET    entfernen (-Rns: samt unbenutzter Abhängigkeiten)\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay -Qs WORD         search installed packages\n"
+msgstr "    rcyay -Qs WORT         installierte Pakete durchsuchen\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay -Si PACKAGE      package details\n"
+msgstr "    rcyay -Si PAKET        Paketdetails\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay -Yc              clean up unneeded dependencies\n"
+msgstr "    rcyay -Yc              unnötige Abhängigkeiten aufräumen\n"
+
+#: src/rcyay/extra.c
+msgid "    rcyay -hh              all options\n"
+msgstr "    rcyay -hh              alle Optionen\n"
+
+#: src/rcyay/build.c
+#, c-format
+msgid "Unneeded packages: %d (remove with: rcyay -Yc)\n"
+msgstr "Unnötige Pakete: %d (entfernen mit: rcyay -Yc)\n"
+
+#: src/rcyay/build.c
+#, c-format
+msgid "New configuration files (.pacnew) to merge: %d\n"
+msgstr "Neue Konfigurationsdateien (.pacnew) zum Abgleichen: %d\n"
+
+#: src/rcyay/build.c
+msgid "The running kernel was replaced - reboot when convenient.\n"
+msgstr "Der laufende Kernel wurde ersetzt – bei Gelegenheit neu starten.\n"
+
+#: src/rcyay/build.c
+#, c-format
+msgid "search: rcyay %s\n"
+msgstr "suchen: rcyay %s\n"

@@ -188,7 +188,7 @@ check "zweimal leer: Abbruch mit HTTP-Status und Größe" bash -c "[ $r != 0 ] &
 rm -f "$W/aur/rc-hello.leer"
 
 # ---------- Prüfung vor dem Bau ----------
-printf 'y\nn\n' | R -S rc-install; r=$?
+printf 'n\n' | R -S rc-install; r=$?
 check "Ablehnen nach PKGBUILD-Anzeige bricht ab" bash -c "[ $r != 0 ] && ! pacman -Q rc-install >/dev/null 2>&1"
 check "PKGBUILD wurde angezeigt" has "^pkgname=rc-install"
 check ".install-Datei wurde angezeigt" has "post_install"
@@ -206,7 +206,7 @@ check "rcyay WORT: Auswahl 1 installiert" bash -c "[ $r = 0 ] && grep -q 'aur/rc
 
 # ---------- musl-Architektur x86_64_musl ----------
 sed -e '/^Architecture/d' -e 's/^\[options\]$/[options]\nArchitecture = x86_64_musl/' "$W/pacman.conf" > "$W/pacman-musl.conf"
-printf 'n\n' | "$RCYAY" --config "$W/pacman-musl.conf" --rcyayconf "$W/rcyay.conf" -S rc-musl >"$W/out" 2>&1
+printf 'n\n' | "$RCYAY" --config "$W/pacman-musl.conf" --rcyayconf "$W/rcyay.conf" -S --nodiff rc-musl >"$W/out" 2>&1
 check "musl: Plan ohne depends_x86_64 (bis zur Bau-Frage)" bash -c "grep -q 'Proceed with building' '$W/out' && ! grep -q rc-gibt-es-nicht-glibc '$W/out'"
 M() { "$RCYAY" --config "$W/pacman-musl.conf" --rcyayconf "$W/rcyay.conf" "$@" >"$W/out" 2>&1; }
 M -S --noconfirm rc-x86only; r=$?
@@ -218,7 +218,7 @@ M -S --noconfirm rc-debsrc; r=$?
 check "musl: .deb als Quelle -> nur glibc" bash -c "[ $r != 0 ] && grep -q 'rc-debsrc: only for glibc - source rc-debsrc_1.0_amd64.deb' '$W/out'"
 M -S --noconfirm rc-gelistet; r=$?
 check "musl: nur-glibc.txt (Muster) -> nur glibc mit Grund" bash -c "[ $r != 0 ] && grep -q 'listed in nur-glibc.txt (braucht glibc-Symbole)' '$W/out'"
-printf 'n\n' | M -S --force-musl rc-foo-bin
+printf 'n\n' | M -S --nodiff --force-musl rc-foo-bin
 check "--force-musl übersteuert -bin" bash -c "grep -q 'Proceed with building' '$W/out' && ! grep -q 'only for glibc' '$W/out'"
 M -S --noconfirm --force-musl rc-gelistet; r=$?
 check "--force-musl übersteuert nur-glibc.txt nicht" bash -c "[ $r != 0 ] && grep -q 'nur-glibc.txt' '$W/out'"
@@ -236,7 +236,7 @@ R -S --noconfirm --nopgpfetch rc-pgp; r=$?
 check "--nopgpfetch: fehlender Schlüssel -> Bau scheitert" [ $r != 0 ]
 check "fehlender Schlüssel wird mit Paket angezeigt" has "$FPR, required by: rc-pgp"
 check "--nopgpfetch: kein Import" bash -c "! grep -q 'pks/lookup' '$W/server.log'"
-printf 'y\ny\nn\n' | R -S rc-pgp; r=$?
+printf 'y\nn\n' | R -S rc-pgp; r=$?
 check "Import abgelehnt -> Bau scheitert" bash -c "[ $r != 0 ] && grep -q 'Import?' '$W/out'"
 R -S --noconfirm rc-pgp; r=$?
 check "--noconfirm: Schlüssel automatisch importiert, Bau ok" [ $r = 0 ]

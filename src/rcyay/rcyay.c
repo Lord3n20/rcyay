@@ -65,6 +65,27 @@ static int print_version(void)
 	return 0;
 }
 
+/* Schritte, die ganz als root laufen müssen (pacman direkt bzw. rcyay-dienste) */
+static int needs_root(void)
+{
+	if(R.help) {
+		return 0;
+	}
+	if(R.svcmd) {
+		return strcmp(R.svcmd, "list") != 0;
+	}
+	switch(R.op) {
+		case 'R': return !R.cnt['p'];
+		case 'U': return !R.cnt['p'];
+		case 'D': return !R.cnt['k'];
+		case 'F': return R.cnt['y'] > 0;
+		case 'S': /* nur -Sy; -Syu und -S holen sich root selbst */
+			return R.cnt['y'] && !R.cnt['u'] && !R.targets && !R.aur_only &&
+				!R.cnt['s'] && !R.cnt['i'] && !R.cnt['c'] && !R.cnt['p'];
+		default: return 0;
+	}
+}
+
 int main(int argc, char *argv[])
 {
 	int ret;
@@ -97,6 +118,25 @@ int main(int argc, char *argv[])
 		argv = defargs;
 	}
 	if(rc_parseargs(argc, argv) != 0) {
+		return 1;
+	}
+
+	if(needs_root() && geteuid() != 0) {
+		if(rc_readconf() != 0) {
+			return 1;
+		}
+		char **av = calloc((size_t)argc + 2, sizeof(*av));
+		if(!av) {
+			return 1;
+		}
+		av[0] = R.sudo;
+		av[1] = R.self;
+		for(int i = 1; i < argc; i++) {
+			av[i + 1] = argv[i];
+		}
+		fflush(stdout);
+		execvp(R.sudo, av);
+		rc_err(_("this step needs root privileges, but %s is missing\n"), R.sudo);
 		return 1;
 	}
 
@@ -142,6 +182,10 @@ int main(int argc, char *argv[])
 		return print_version();
 	}
 	if(R.help) {
+		if(R.op == 0 && R.help == 1) {
+			rc_usage_short();
+			return 0;
+		}
 		if(R.op == 'G' || R.op == 'Y' || R.op == 'P' || R.op == 0) {
 			rc_usage();
 		}
